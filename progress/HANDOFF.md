@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `arabi-3/ch-02`
-- آخرین کامیت محتوا: PENDING
-- آخرین کامیت پوش‌شده: PENDING
+- آخرین کامیت محتوا: `23ddada`
+- آخرین کامیت پوش‌شده: `23ddada`
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `arabi-3/ch-03`
 - پرامپت بعدی: `prompts/phase-1/06-arabi-3.md` با `CHAPTER_NUMBER = 3` و `BOOK_ID = arabi-3`
