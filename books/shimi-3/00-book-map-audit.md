@@ -2,6 +2,7 @@
 
 - تاریخ: ۱۴۰۵/۰۹/۲۷
 - HEAD قبل از کار: `93280c28c2b214c53326a5a2a70e01a0d092da6a`
+- کامیت محتوا: `dfa177c9173719e2eeb3383c602e5664eb062ba4`
 - منبع: فقط `books/shimi-3/chapters/ch-0X-structure.md` و `ch-0X-audit.md` برای X=۱ تا ۴ به‌علاوه `books/shimi-3/README.md`؛ صفحات ۱۲۷–۱۲۸ با رندر همان PDF برای بستن پایان کتاب
 - نتیجه: PASS
 
