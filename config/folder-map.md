@@ -50,11 +50,11 @@ plan/error-log.md
 steps/day-01/step-01.md
 steps/day-01/step-01-audit.md
 ...
-steps/day-40/step-08.md
-steps/day-40/step-08-audit.md
+steps/day-40/step-10.md
+steps/day-40/step-10-audit.md
 ```
 
-اگر `plan-config.md` تعداد استپ روزانه را عوض کرد، شمارهٔ آخرین استپ همان روز عوض می‌شود.
+عدد فعال plan-config الان ۱۰ استپ در روز است. آخرین فایل هر روز `step-10` است.
 
 ## کتابچه
 
