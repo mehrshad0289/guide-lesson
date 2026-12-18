@@ -770,3 +770,43 @@
 
 - نکته‌های درس ۲ Look it Up صفحه‌های ۴۲–۶۹ نوشته شد. فرهنگ لغت؛ relative؛ شرط نوع ۲؛ پاراگراف.
 - ممیزی PASS. واحد بعدی: `english-3/ch-02` exam-index.
+
+## ۱۴۰۵/۰۹/۲۷ — english-3/ch-02 exam-index
+
+- نمایهٔ سؤال درس ۲ از دفترچه خرداد ۱۴۰۴: مجید و ایرانمهر؛ figure out سؤال ۱۷ نه ۱۶؛ whom؛ Loghat-e-Fors؛ topic sentence.
+- ممیزی PASS. واحد بعدی: `english-3/ch-03` keypoints.
+
+## ۱۴۰۵/۰۹/۲۷ — english-3/ch-03 keypoints
+
+- نکته‌های درس ۳ Renewable Energy صفحه‌های ۷۰–۹۹ نوشته شد. فسیلی؛ ضرب‌المثل؛ مجهول modal؛ past perfect.
+- ممیزی PASS. واحد بعدی: `english-3/ch-03` exam-index.
+
+## ۱۴۰۵/۰۹/۲۷ — english-3/ch-03 exam-index
+
+- نمایهٔ سؤال درس ۳: demand؛ absorb؛ Easy come easy go؛ had already fallen؛ supporting/concluding.
+- ممیزی PASS. واحد بعدی: `english-3` notes-if-needed.
+
+## ۱۴۰۵/۰۹/۲۷ — english-3 notes-if-needed
+
+- جستجوی جزوهٔ مستقل انگلیسی ۳: کتاب رسمی رد شد؛ تطبیق صفحه با چاپ نهم 112230 اثبات نشد. حکم: پیدا نشد.
+- ممیزی PASS. واحد بعدی: `din-3/ch-01` keypoints.
+
+## ۱۴۰۵/۰۹/۲۷ — din-3/ch-01 keypoints
+
+- نکته‌های درس ۱ هستی‌بخش صفحه‌های ۲–۱۴ نوشته شد. پیدایش؛ بقا؛ نور هستی؛ ذات.
+- ممیزی PASS. واحد بعدی: `din-3/ch-01` exam-index.
+
+## ۱۴۰۵/۰۹/۲۷ — din-3/ch-01 exam-index
+
+- نمایهٔ سؤال درس ۱ از دفترچه خرداد ۱۴۰۴ تاریخ ۱۴۰۴/۰۲/۲۸: دعا لا تکلنی؛ قطع نیاز غلط؛ پیدایش و بقا.
+- ممیزی PASS. واحد بعدی: `din-3/ch-02` keypoints.
+
+## ۱۴۰۵/۰۹/۲۷ — din-3/ch-02 keypoints
+
+- نکته‌های درس ۲ یگانهٔ بی‌همتا صفحه‌های ۱۵–۲۶ نوشته شد. مراتب توحید و شرک؛ مرز توسل.
+- ممیزی PASS. واحد بعدی: `din-3/ch-02` exam-index.
+
+## ۱۴۰۵/۰۹/۲۷ — din-3/ch-02 exam-index
+
+- نمایهٔ سؤال درس ۲: توحید در مالکیت؛ توسل به امام حسین.
+- ممیزی PASS. واحد بعدی: `din-3/ch-03` keypoints.
