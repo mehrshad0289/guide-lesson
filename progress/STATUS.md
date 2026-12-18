@@ -3,7 +3,7 @@
 - آخرین به‌روزرسانی: ۱۴۰۵/۰۹/۲۷ — zamin-shenasi/ch-04 keypoints نوشته شد؛ exam-index فصل ۴ واحد بعدی است
 - فاز جاری: ۲ — محتوای کلیدی
 - واحد بعدی: `zamin-shenasi/ch-04` exam-index
-- آخرین کامیت پوش‌شده: بعد از پوش همین نشست پر می‌شود
+- آخرین کامیت پوش‌شده: `e9e5546` (رکورد هش بعد از این کامیت)
 - شاخه: main
 - remote: https://github.com/mehrshad0289/guide-lesson.git
 - رشته: علوم تجربی

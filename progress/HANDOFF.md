@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `zamin-shenasi/ch-04` keypoints
-- آخرین کامیت محتوا: بعد از پوش همین نشست در STATUS بیا
-- آخرین کامیت پوش‌شده: بعد از پوش همین نشست در STATUS بیا
+- آخرین کامیت محتوا: `e9e5546`
+- آخرین کامیت پوش‌شده: `e9e5546`
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `zamin-shenasi/ch-04` exam-index
 - پرامپت بعدی: `prompts/phase-2/02-exam-index.md` با `BOOK_ID = zamin-shenasi` و `CHAPTER_NUMBER = 4`
