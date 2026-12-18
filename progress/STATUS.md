@@ -3,7 +3,7 @@
 - آخرین به‌روزرسانی: ۱۴۰۵/۰۹/۲۷ — english-3/ch-01 از PDF رسمی استخراج شد
 - فاز جاری: ۱ — اسکلت کتاب‌ها
 - واحد بعدی: `english-3/ch-02`
-- آخرین کامیت پوش‌شده: PENDING
+- آخرین کامیت پوش‌شده: `b6eac0e`
 - شاخه: main
 - remote: https://github.com/mehrshad0289/guide-lesson.git
 - رشته: علوم تجربی
