@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `zist-3/ch-01` exam-index
-- آخرین کامیت محتوا: (پس از کامیت محتوا در همین واحد پر می‌شود)
-- آخرین کامیت پوش‌شده: `31782b9378e2924ae0f9b7deaddded7aa0d73581`
+- آخرین کامیت محتوا: `faead452e0a9a9d8dd5d3554d5438c91aa28eb33`
+- آخرین کامیت پوش‌شده: `faead452e0a9a9d8dd5d3554d5438c91aa28eb33` (رکورد هش بعد از این کامیت)
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `zist-3/ch-02` keypoints
 - پرامپت بعدی: `prompts/phase-2/01-chapter-keypoints.md` با `BOOK_ID = zist-3` و `CHAPTER_NUMBER = 2`
