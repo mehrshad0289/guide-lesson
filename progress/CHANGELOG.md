@@ -266,3 +266,8 @@
 
 - اسکلت Lesson 2 «Look it Up!» صفحه‌های ۴۲ تا ۶۹ از PDF چاپ نهم ۱۴۰۵ کد 112230 نوشته شد. Get Ready نوع فرهنگ، Conversation ایرانمهر، Reading How to Use a Dictionary، highlighting، word families، relative clause، شرط نوع ۲، پاراگراف آمد. کتاب کار 112231 قاطی نشد.
 - ممیزی PASS. واحد بعدی: `english-3/ch-03`.
+
+## ۱۴۰۵/۰۹/۲۷ — english-3/ch-03
+
+- اسکلت Lesson 3 «Renewable Energy» صفحه‌های ۷۰ تا ۹۹ از PDF چاپ نهم ۱۴۰۵ کد 112230 نوشته شد. Get Ready منابع انرژی، Conversation منجیل/یزد، Reading Earth for our Children، note taking، Proverbs، مجهول با modal، past perfect، supporting/concluding آمد. کتاب کار 112231 و جدول افعال بی‌قاعده قاطی نشد.
+- ممیزی PASS. واحد بعدی: `english-3/book-map`.
