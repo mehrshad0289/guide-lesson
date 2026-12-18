@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `zamin-shenasi/ch-03`
-- آخرین کامیت محتوا: (پس از کامیت محتوا در همین واحد پر می‌شود)
-- آخرین کامیت پوش‌شده: `c608dc0299884a0d122ba552608fe9955dbff2e7`
+- آخرین کامیت محتوا: `212a8e7ce946c8ec4be0e728804e384acaabd9d8`
+- آخرین کامیت پوش‌شده: `212a8e7ce946c8ec4be0e728804e384acaabd9d8` (رکورد هش بعد از این کامیت)
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `zamin-shenasi/ch-04`
 - پرامپت بعدی: `prompts/phase-1/09-zamin-shenasi.md` با `CHAPTER_NUMBER = 4` و `BOOK_ID = zamin-shenasi`
