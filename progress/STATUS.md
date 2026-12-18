@@ -3,7 +3,7 @@
 - آخرین به‌روزرسانی: ۱۴۰۵/۰۹/۲۷ — farsi-3/ch-06 از PDF رسمی استخراج شد
 - فاز جاری: ۱ — اسکلت کتاب‌ها
 - واحد بعدی: `farsi-3/ch-07`
-- آخرین کامیت پوش‌شده: `PENDING_CONTENT`
+- آخرین کامیت پوش‌شده: `dc5bd23`
 - شاخه: main
 - remote: https://github.com/mehrshad0289/guide-lesson.git
 - رشته: علوم تجربی
