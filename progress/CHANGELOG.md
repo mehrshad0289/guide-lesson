@@ -271,3 +271,9 @@
 
 - اسکلت Lesson 3 «Renewable Energy» صفحه‌های ۷۰ تا ۹۹ از PDF چاپ نهم ۱۴۰۵ کد 112230 نوشته شد. Get Ready منابع انرژی، Conversation منجیل/یزد، Reading Earth for our Children، note taking، Proverbs، مجهول با modal، past perfect، supporting/concluding آمد. کتاب کار 112231 و جدول افعال بی‌قاعده قاطی نشد.
 - ممیزی PASS. واحد بعدی: `english-3/book-map`.
+
+## ۱۴۰۵/۰۹/۲۷ — english-3/book-map
+
+- نقشهٔ کل Vision 3 از روی سه فایل درس ساخته شد. پوشش ۱۴–۹۹ بدون شکاف؛ جلد تا Map؛ صفحهٔ خالی اندیس ۱۲؛ Irregular Verbs؛ نویسندگان ۲۰۲۶؛ اجزای بسته.
+- ۳ درس؛ Passive / Relative / Type II / modal passive / Past perfect. تمرین دوره‌ای ندارد. کتاب کار 112231 قاطی نشد.
+- ممیزی PASS. واحد بعدی: `din-3/ch-01`.
