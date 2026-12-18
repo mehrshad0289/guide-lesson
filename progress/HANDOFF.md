@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `din-3/ch-02` exam-index
-- آخرین کامیت محتوا: PLACEHOLDER_CONTENT
-- آخرین کامیت پوش‌شده: PLACEHOLDER_PUSH
+- آخرین کامیت محتوا: `da808ec`
+- آخرین کامیت پوش‌شده: `da808ec`
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `din-3/ch-03` keypoints
 - پرامپت بعدی: `prompts/phase-2/01-chapter-keypoints.md` با `BOOK_ID = din-3` و `CHAPTER_NUMBER = 3`
