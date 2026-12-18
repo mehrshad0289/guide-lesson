@@ -261,3 +261,8 @@
 - PDF رسمی انگلیسی ۳ / Vision 3 کد 112230 چاپ نهم ۱۴۰۵ دانلود شد (`710/C112230.pdf` از `chap.sch.ir/books/14372`).
 - اسکلت Lesson 1 «Sense of Appreciation» صفحه‌های ۱۴ تا ۴۱ نوشته شد. Get Ready، Conversation قریب، Reading Respect your Parents، collocation، passive، tag question، جملهٔ مرکب آمد. کتاب کار 112231 قاطی نشد.
 - ممیزی PASS. واحد بعدی: `english-3/ch-02`.
+
+## ۱۴۰۵/۰۹/۲۷ — english-3/ch-02
+
+- اسکلت Lesson 2 «Look it Up!» صفحه‌های ۴۲ تا ۶۹ از PDF چاپ نهم ۱۴۰۵ کد 112230 نوشته شد. Get Ready نوع فرهنگ، Conversation ایرانمهر، Reading How to Use a Dictionary، highlighting، word families، relative clause، شرط نوع ۲، پاراگراف آمد. کتاب کار 112231 قاطی نشد.
+- ممیزی PASS. واحد بعدی: `english-3/ch-03`.
