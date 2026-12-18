@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `riazi-3/ch-06` exam-index
-- آخرین کامیت محتوا: (پس از کامیت محتوا در همین واحد پر می‌شود)
-- آخرین کامیت پوش‌شده: `49b35cd`
+- آخرین کامیت محتوا: `64c83f4e86eee7bbe451182dbbc00e8e08d10da2`
+- آخرین کامیت پوش‌شده: `64c83f4e86eee7bbe451182dbbc00e8e08d10da2` (رکورد هش بعد از این کامیت)
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `riazi-3/ch-07` keypoints
 - پرامپت بعدی: `prompts/phase-2/01-chapter-keypoints.md` با `BOOK_ID = riazi-3` و `CHAPTER_NUMBER = 7`
