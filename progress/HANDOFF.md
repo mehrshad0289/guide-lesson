@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `zist-3` notes-if-needed
-- آخرین کامیت محتوا: (پس از کامیت محتوا در همین واحد پر می‌شود)
-- آخرین کامیت پوش‌شده: `824ac7b`
+- آخرین کامیت محتوا: `abe9acc7fefb2ab59449d45b284c67ebb48b6444`
+- آخرین کامیت پوش‌شده: `abe9acc7fefb2ab59449d45b284c67ebb48b6444` (رکورد هش بعد از این کامیت)
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `riazi-3/ch-01` keypoints
 - پرامپت بعدی: `prompts/phase-2/01-chapter-keypoints.md` با `BOOK_ID = riazi-3` و `CHAPTER_NUMBER = 1`
