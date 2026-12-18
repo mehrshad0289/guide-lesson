@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `arabi-3/ch-02` exam-index
-- آخرین کامیت محتوا: PLACEHOLDER_CONTENT
-- آخرین کامیت پوش‌شده: PLACEHOLDER_PUSH
+- آخرین کامیت محتوا: `5e2759b`
+- آخرین کامیت پوش‌شده: `5e2759b`
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `arabi-3/ch-03` keypoints
 - پرامپت بعدی: `prompts/phase-2/01-chapter-keypoints.md` با `BOOK_ID = arabi-3` و `CHAPTER_NUMBER = 3`
