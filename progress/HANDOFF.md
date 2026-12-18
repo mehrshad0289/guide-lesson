@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `farsi-3/ch-07` keypoints
-- آخرین کامیت محتوا: PLACEHOLDER_CONTENT
-- آخرین کامیت پوش‌شده: PLACEHOLDER_PUSH
+- آخرین کامیت محتوا: `c5a3d8a`
+- آخرین کامیت پوش‌شده: `c5a3d8a`
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `farsi-3/ch-07` exam-index
 - پرامپت بعدی: `prompts/phase-2/02-exam-index.md` با `BOOK_ID = farsi-3` و `CHAPTER_NUMBER = 7`

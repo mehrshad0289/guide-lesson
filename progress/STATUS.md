@@ -3,7 +3,7 @@
 - آخرین به‌روزرسانی: ۱۴۰۵/۰۹/۲۷ — farsi-3/ch-07 keypoints از PDF نوشته شد
 - فاز جاری: ۲ — محتوای کلیدی
 - واحد بعدی: `farsi-3/ch-07` exam-index
-- آخرین کامیت پوش‌شده: PLACEHOLDER_PUSH (رکورد هش بعد از کامیت محتوا)
+- آخرین کامیت پوش‌شده: `c5a3d8a` (رکورد هش بعد از این کامیت)
 - شاخه: main
 - remote: https://github.com/mehrshad0289/guide-lesson.git
 - رشته: علوم تجربی
