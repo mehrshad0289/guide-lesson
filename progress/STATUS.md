@@ -3,7 +3,7 @@
 - آخرین به‌روزرسانی: ۱۴۰۵/۰۹/۲۷ — english-3/ch-02 keypoints از PDF نوشته شد
 - فاز جاری: ۲ — محتوای کلیدی
 - واحد بعدی: `english-3/ch-02` exam-index
-- آخرین کامیت پوش‌شده: PLACEHOLDER_PUSH (رکورد هش بعد از کامیت محتوا)
+- آخرین کامیت پوش‌شده: `f073c34` (رکورد هش بعد از این کامیت)
 - شاخه: main
 - remote: https://github.com/mehrshad0289/guide-lesson.git
 - رشته: علوم تجربی

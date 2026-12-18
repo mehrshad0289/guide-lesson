@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `english-3/ch-02` keypoints
-- آخرین کامیت محتوا: PLACEHOLDER_CONTENT
-- آخرین کامیت پوش‌شده: PLACEHOLDER_PUSH
+- آخرین کامیت محتوا: `f073c34`
+- آخرین کامیت پوش‌شده: `f073c34`
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `english-3/ch-02` exam-index
 - پرامپت بعدی: `prompts/phase-2/02-exam-index.md` با `BOOK_ID = english-3` و `CHAPTER_NUMBER = 2`
