@@ -5,8 +5,8 @@
 ## آخرین وضعیت پایدار
 
 - آخرین واحد تمام‌شده: `arabi-3/book-map`
-- آخرین کامیت محتوا: PENDING
-- آخرین کامیت پوش‌شده: PENDING
+- آخرین کامیت محتوا: `ef661ec`
+- آخرین کامیت پوش‌شده: `ef661ec`
 - شاخه: `main` ردیابی `origin/main`
 - واحد بعدی اجباری: `english-3/ch-01`
 - پرامپت بعدی: `prompts/phase-1/07-english-3.md` با `CHAPTER_NUMBER = 1` و `BOOK_ID = english-3`

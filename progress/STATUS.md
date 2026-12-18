@@ -3,7 +3,7 @@
 - آخرین به‌روزرسانی: ۱۴۰۵/۰۹/۲۷ — arabi-3/book-map از فایل درس‌ها و PDF ساخته شد
 - فاز جاری: ۱ — اسکلت کتاب‌ها
 - واحد بعدی: `english-3/ch-01`
-- آخرین کامیت پوش‌شده: PENDING
+- آخرین کامیت پوش‌شده: `ef661ec`
 - شاخه: main
 - remote: https://github.com/mehrshad0289/guide-lesson.git
 - رشته: علوم تجربی
