@@ -1,0 +1,27 @@
+# Secrets — never commit tokens, passwords, or local env files
+.env
+.env.*
+*.token
+*credentials*
+*secret*
+ghp_*
+github-token*
+.git-credentials
+
+# Official textbook PDFs stay local (copyright). Keep download logs, not the binaries.
+sources/pdfs/**
+!sources/pdfs/.gitkeep
+!sources/pdfs/DOWNLOAD-LOG.md
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak
+.vscode/
+.idea/
+
+# Large exam scans can be linked; keep indexes in git
+sources/exams/**/*.pdf
+sources/exams/**/*.zip
