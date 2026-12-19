@@ -4,7 +4,7 @@
  *
  * روال: tsc پارسر را به CJS ترجمه می‌کند، سپس همین اسکریپت:
  *   1) پارس ۴۰۰ برگهٔ استپ + ۴۰ فایل روز + ۲۵ سند را بدون خطا انجام می‌دهد
- *   2) ساختار برگهٔ D01-S01 را دقیق چک می‌کند (۱۱ بخش h2، جدول‌ها، چک‌لیست)
+ *   2) ساختار برگهٔ D01-S01 را دقیق چک می‌کند (۱۷ بخش h2 الگوی فاز ۱۲، جدول‌ها، چک‌لیست)
  *   3) سازگاری تعداد ستون‌های همهٔ جدول‌های همهٔ فایل‌ها را سنجیده و شمارش
  *      جدول‌ها/چک‌باکس‌ها را گزارش می‌کند
  *   4) یک ماتریس سینتکس کوچک (تودرتویی/بولد/hr) را با انتظار دقیق می‌سنجد
@@ -218,17 +218,46 @@ check("هیچ ردیف خراب جدید/متغیر", unexpectedMismatch === 0, 
 console.log(`  شمارش: جدول‌های برگه‌ها=${sheetTables} | چک‌باکس برگه‌ها=${sheetChecks} | جدول اسناد+روزها=${docTables}`);
 check("چک‌لیست ۴۰۰×۵ = ۲۰۰۰", sheetChecks === 2000, `${sheetChecks}`);
 
-/* ---- ۴) ساختار دقیق D01-S01 و محافظت نماد ریاضی D01-S03 ---- */
+/* ---- ۴) ساختار دقیق D01-S01 (الگوی فاز ۱۲) و محافظت نماد ریاضی D01-S03 ---- */
 console.log("ساختار D01-S01:");
 {
   const blocks = parseMarkdown(read("steps/day-01/step-01.md"));
   const h2Titles = blocks.filter((b) => b.kind === "heading" && b.level === 2).map((b) => b.inline.map((p) => p.text).join(""));
   check("h1 هویت", blocks[0].kind === "heading" && blocks[0].level === 1 && blocks[0].inline[0].text.includes("روز ۰۱"));
-  check("۱۱ بخش h2", h2Titles.length === 11, h2Titles.join(" / "));
+  // الگوی فاز ۱۲: ۱۷ بخش (شش بخش افزودهٔ فصل ۲۳.۲ + یازده بخش پایهٔ فاز ۴)
+  const P12_SECTIONS = [
+    "هویت جلسه",
+    "مأموریت این ۵۰ دقیقه",
+    "نقشهٔ محتوای استپ",
+    "قبل از شروع",
+    "روش خواندن همین مبحث",
+    "زمان‌بندی داخلی",
+    "نکته‌های امتحان نهایی",
+    "مثال حل‌شدهٔ آموزشی",
+    "سؤال‌هایی که همین الان باید حل شود",
+    "خروجی مکتوب اجباری",
+    "معیار بلدم",
+    "خودآزمایی",
+    "جمع‌بندی استپ",
+    "منابع و صفحات کتاب",
+    "چک‌لیست پایان استپ",
+    "پاسخ تشریحی",
+    "استراحت ۱۰ دقیقه",
+  ];
+  check(
+    "۱۷ بخش h2 الگوی فاز ۱۲ به‌ترتیب",
+    h2Titles.length === 17 && P12_SECTIONS.every((s, i) => h2Titles[i].includes(s)),
+    h2Titles.join(" / "),
+  );
   const tables = blocks.filter((b) => b.kind === "table");
-  check("دو جدول (زمان‌بندی و سؤال‌ها)", tables.length === 2, `${tables.length}`);
-  check("جدول زمان‌بندی ۷ ردیف", tables[0].rows.length === 7, `${tables[0].rows.length}`);
-  check("جدول سؤال ۳ ردیف", tables[1].rows.length === 3, `${tables[1].rows.length}`);
+  check("سه جدول (نقشهٔ محتوا، زمان‌بندی و سؤال‌ها)", tables.length === 3, `${tables.length}`);
+  const headerText = (t) => t.header.map((c) => c.map((p) => p.text).join("")).join("|");
+  const mapTable = tables.find((t) => headerText(t).includes("نوع بخش"));
+  const timeTable = tables.find((t) => headerText(t).includes("دقیقه"));
+  const qTable = tables.find((t) => headerText(t).includes("شماره"));
+  check("جدول نقشهٔ محتوا ۷ ردیف", mapTable !== undefined && mapTable.rows.length === 7, mapTable ? `${mapTable.rows.length}` : "نیست");
+  check("جدول زمان‌بندی ۷ ردیف", timeTable !== undefined && timeTable.rows.length === 7, timeTable ? `${timeTable.rows.length}` : "نیست");
+  check("جدول سؤال ۳ ردیف", qTable !== undefined && qTable.rows.length === 3, qTable ? `${qTable.rows.length}` : "نیست");
   const checklist = blocks.filter((b) => b.kind === "list").flatMap((b) => b.items).filter((i) => i.checked !== null);
   check("چک‌لیست ۵ آیتم", checklist.length === 5, `${checklist.length}`);
 }
@@ -236,10 +265,14 @@ console.log("محافظت نماد ریاضی:");
 {
   const blocks = parseMarkdown(read("steps/day-01/step-03.md"));
   const tables = blocks.filter((b) => b.kind === "table");
-  const timeTable = tables[0];
-  const mathRow = timeTable.rows.find((r) => r.some((c) => c.some((p) => p.text.includes("|x|"))));
+  const headerText = (t) => t.header.map((c) => c.map((p) => p.text).join("")).join("|");
+  const timeTable = tables.find((t) => headerText(t).includes("دقیقه"));
+  const mapTable = tables.find((t) => headerText(t).includes("نوع بخش"));
+  check("جدول زمان‌بندی D01-S03 پیدا شد", timeTable !== undefined);
+  const mathRow = timeTable !== undefined && timeTable.rows.find((r) => r.some((c) => c.some((p) => p.text.includes("|x|"))));
   check("|x| در سلول حفظ شد", mathRow !== undefined);
-  check("جدول زمان‌بندی D01-S03 بدون ستون اضافه", timeTable.header.length === 4, `${timeTable.header.length}`);
+  check("جدول زمان‌بندی D01-S03 بدون ستون اضافه", timeTable !== undefined && timeTable.header.length === 4, timeTable ? `${timeTable.header.length}` : "نیست");
+  check("جدول نقشهٔ محتوا ۵ ستون", mapTable !== undefined && mapTable.header.length === 5, mapTable ? `${mapTable.header.length}` : "نیست");
 }
 
 rmSync(CACHE, { recursive: true, force: true });
