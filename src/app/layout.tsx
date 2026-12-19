@@ -3,6 +3,7 @@ import "vazirmatn/Vazirmatn-Variable-font-face.css";
 import "@/styles/globals.css";
 import "@/styles/markdown.css";
 import "@/styles/design-system.css";
+import { BottomNav } from "@/components/BottomNav";
 
 export const metadata: Metadata = {
   title: {
@@ -37,6 +38,7 @@ export default function RootLayout({
             </div>
           </header>
           <main className="app-main">{children}</main>
+          <BottomNav />
           <footer className="app-footer">
             کتابچهٔ راهنمای ۴۰روزه · بدون نیاز به حساب کاربری · پیشرفت فقط روی دستگاه تو
           </footer>
