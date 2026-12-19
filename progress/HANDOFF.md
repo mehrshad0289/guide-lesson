@@ -47,7 +47,7 @@
 
 - فاز ۹: unit-1=`7a20735`؛ unit-2=`a8a287a`؛ unit-3=`736f927`؛ unit-4=`a2f3bf1`؛ unit-5=`905dd3a`؛ unit-6=`32e0a96`؛ unit-7(ممیزی)=`4862e7a`
 - فاز ۱۰: unit-1=`c8365f0`؛ unit-2=`fdbd111`؛ unit-3=`11f5913`؛ unit-4=`7b12ac3`؛ unit-5=`900afd7`؛ unit-6=`4c8cf0f`؛ unit-7(ممیزی)=`e8908a0`
-- فاز ۱۱: unit-1=`fb263fa`؛ unit-2=`f2d8474`؛ unit-3=`b56155d`؛ unit-4=`2ecb40a`؛ unit-5=`a400a4e`؛ unit-6=`92b687e`؛ unit-7(ممیزی+رکورد)=کامیت همین رکورد
+- فاز ۱۱: unit-1=`fb263fa`؛ unit-2=`f2d8474`؛ unit-3=`b56155d`؛ unit-4=`2ecb40a`؛ unit-5=`a400a4e`؛ unit-6=`92b687e`؛ unit-7(ممیزی+رکورد)=`305efb9`؛ cleanup(حذف SWRegister ادغام‌شده)=کامیت همین سطر
 
 ## تاریخچهٔ کوتاه تحویل
 - ۱۴۰۵/۰۹/۲۹: نشست هفدهم با فرمان کتبی کارفرما («هفت مورد پشت‌سرهم؛ سه مرحله») و ۲۵ واحد بسته شد. فاز ۶ (۷ واحد): unit-1=`91ddc9e`؛ round-1-sciences=`4722447`؛ round-1-languages=`d6d23b0`؛ round-2=`68e81a9`؛ formula=`e37fa8c`؛ terms=`0c1a6bf`؛ audit=`c5dd831`. فاز ۷ (۱۱ واحد): plan=`c7a0221`؛ zist=`a60f065`؛ riazi=`2075f8a`؛ fizik=`376d15b`؛ shimi=`f33695f`؛ zamin=`677705d`؛ farsi=`51a38da`؛ arabi=`c89273b`؛ english=`fa30696`؛ din=`4e6d8c5`؛ audit=`504ee46`. فاز ۸ (۷ واحد): plan=`3e6e299`؛ master-index=`c08ba0f`؛ figure-sciences=`77854d6`؛ figure-books=`9fc7ebc`؛ error-guide=`66cbd9f`؛ exam-day=`970d79a`؛ audit+record=کامیت همین رکورد. سه ممیزی واقعی PASS شدند؛ هر واحد جدا پوش شد؛ هیچ توکنی داخل مخزن نرفت.
