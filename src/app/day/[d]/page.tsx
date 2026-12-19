@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDay, bookName, sheetShortTitle, TOTAL_DAYS } from "@/lib/content";
+import { getDay, TOTAL_DAYS } from "@/lib/content";
 import { toFa, pad2 } from "@/lib/fa";
-import { Card, StepRow, SectionTitle } from "@/components/ui";
+import { Card } from "@/components/ui";
+import { DayList } from "@/components/DayList";
 
 export function generateStaticParams() {
   return Array.from({ length: TOTAL_DAYS }, (_, i) => ({ d: pad2(i + 1) }));
@@ -45,25 +46,13 @@ export default async function DayPage({
         </h1>
         <p style={{ fontSize: 13.5, color: "var(--ink-2)", margin: 0 }}>
           ترتیب پیشنهادی: از استپ ۱ تا {toFa(rows.length)}؛ بعد از هر استپ ۱۰
-          دقیقه استراحت.
+          دقیقه استراحت. با دکمهٔ «ثبت انجام»، استپ‌های تکمیل‌شده علامت می‌خورند.
         </p>
       </Card>
 
-      <div style={{ display: "grid", gap: 10 }}>
-        {rows.map((r) => (
-          <StepRow
-            key={r.id}
-            href={`/step/${pad2(r.day)}/${pad2(r.n)}/`}
-            num={toFa(pad2(r.n))}
-            title={sheetShortTitle(r)}
-            type={r.type}
-            meta={`${bookName(r.book)} · ${r.chapter} · ص ${r.pages}`}
-          />
-        ))}
-      </div>
+      <DayList day={day} rows={rows} />
 
-      <SectionTitle>جابه‌جایی روزها</SectionTitle>
-      <div style={{ display: "flex", gap: 10, marginBottom: "var(--space-4)" }}>
+      <div style={{ display: "flex", gap: 10, marginBlock: "var(--space-4)" }}>
         {prev ? (
           <Link className="ds-btn" href={`/day/${pad2(prev)}/`}>
             روز قبل ({toFa(pad2(prev))})
