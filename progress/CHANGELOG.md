@@ -1775,3 +1775,10 @@
 - PDF رسمی arabi-3-112206-1405.pdf با نگاشت N+۱۱ بازخوانی شد؛ اندیس‌های ۶۰ تا ۷۵ (صفحه‌های چاپی ۴۹ تا ۶۴) تأیید شد (۱۶ تطبیق).
 - واحد بعدی: طبق step-index (نشست پنجم هفت‌تایی از D36-S10).
 
+## ۱۴۰۵/۰۹/۲۸ — phase-4/day-36/step-10
+
+- تمرین/آزمونک انگلیسی درس ۳ Renewable Energy (سهم تمرین time-budget، الگوی آزمونک‌های امروز): سرد دوازده ردیف نوبت ۱۴۰۴ — واژگان consume/demand/variety/convert/absorb (ص ۷۸–۷۹)، passive با modal و past perfect (ص ۸۶–۸۸)، Easy come easy go (ص ۸۴)، Reading خودروی برقی با واژگان کلیدی (متن دفترچه خارج کتاب)، Writing supporting/concluding (ص ۹۱–۹۵)، Listening قاعده‌محور پرسش past perfect (تم ۹۰) + آزمونک Proverbs A جورچین و Grammar C.
+- مرز بارم حفظ شد: س۶۳ مال درس ۲؛ پیوست Irregular Verbs و کتاب کار باز نشد؛ Listening فقط قاعده؛ درصدی ساخته نشد.
+- PDF رسمی english-3-112230-1405.pdf با نگاشت N−۱ بازخوانی شد؛ اندیس‌های ۶۹ تا ۹۸ (صفحه‌های چاپی ۷۰ تا ۹۹) تأیید شد (۲۸ تطبیق).
+- واحد بعدی: `phase-4/day-37/step-01`.
+
