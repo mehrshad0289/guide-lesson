@@ -51,10 +51,16 @@ P.completeStep("D03-S04");
 P.setChecklist("D03-S04", [true, true, true, false, false]);
 st = P.getProgressSnapshot();
 check("شروع از روز ۳", st.startedAtDay === 3);
-check("استپ انجام شد + lastStep", st.completedSteps["D03-S04"]?.at && st.lastStepId === "D03-S04");
-check("چک‌لیست ذخیره شد", JSON.stringify(st.completedSteps["D03-S04"].checklist) === JSON.stringify([true, true, true, false, false]));
+check("استپ انجام شد + lastStep", Boolean(st.completedSteps["D03-S04"]?.at) && st.lastStepId === "D03-S04");
+check("چک‌لیست زنده در checklists ذخیره شد", JSON.stringify(st.checklists["D03-S04"]) === JSON.stringify([true, true, true, false, false]));
 check("isStepDone", P.isStepDone("D03-S04") && !P.isStepDone("D03-S05"));
 check("درون حافظهٔ mock هم هست", mem.has("gu:progress:v1"));
+
+/* ۲-ب) چک‌لیست آیتم‌به‌آیتم، مستقل از انجام شدن */
+P.setChecklistItem("D03-S05", 0, 5, true);
+P.setChecklistItem("D03-S05", 4, 5, true);
+st = P.getProgressSnapshot();
+check("setChecklistItem بدون انجام شدن", !("D03-S05" in st.completedSteps) && st.checklists["D03-S05"][0] === true && st.checklists["D03-S05"][4] === true);
 
 /* ۳) لغو تکمیل */
 P.uncompleteStep("D03-S04");

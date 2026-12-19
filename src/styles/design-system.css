@@ -412,3 +412,44 @@ a.ds-steprow:hover {
   color: var(--primary-strong);
   background: var(--primary-soft);
 }
+
+/* حلقهٔ تایمر در فاز استراحت */
+.ds-ring__value--break {
+  stroke: var(--accent);
+}
+
+/* فرم‌های کوچک (دفتر غلط سریع و کامل) */
+.ds-field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: var(--space-3);
+}
+
+.ds-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.ds-field input,
+.ds-field textarea,
+.ds-field select {
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.ds-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.ds-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}

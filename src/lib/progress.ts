@@ -34,6 +34,8 @@ export type ProgressState = {
   /** آخرین استپی که «انجام شد» — برای ادامه از آخرین نقطه */
   lastStepId: string | null;
   completedSteps: Record<string, { at: string; checklist: boolean[] }>;
+  /** چک‌لیست زندهٔ برگه‌ها — مستقل از «انجام شدن» */
+  checklists: Record<string, boolean[]>;
   errorLog: ErrorEntry[];
   bookmarks: string[];
   indexChecks: Record<string, [boolean, boolean, boolean]>;
@@ -45,6 +47,7 @@ export const EMPTY_PROGRESS: ProgressState = {
   startedAtDay: null,
   lastStepId: null,
   completedSteps: {},
+  checklists: {},
   errorLog: [],
   bookmarks: [],
   indexChecks: {},
@@ -83,7 +86,7 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 
 /** پارس امن؛ هر دادهٔ خراب → پیش‌فرض خالی (هرگز crash نکن) */
 export function parseProgress(raw: string | null): ProgressState {
-  if (!raw) return { ...EMPTY_PROGRESS, completedSteps: {}, errorLog: [], bookmarks: [], indexChecks: {} };
+  if (!raw) return structuredCloneSafe(EMPTY_PROGRESS);
   try {
     const data = JSON.parse(raw) as unknown;
     if (!isRecord(data) || data.version !== 1) return structuredCloneSafe(EMPTY_PROGRESS);
@@ -95,6 +98,7 @@ export function parseProgress(raw: string | null): ProgressState {
           : null,
       lastStepId: typeof data.lastStepId === "string" ? data.lastStepId : null,
       completedSteps: isRecord(data.completedSteps) ? sanitizeCompleted(data.completedSteps) : {},
+      checklists: isRecord(data.checklists) ? sanitizeBoolArrays(data.checklists) : {},
       errorLog: Array.isArray(data.errorLog) ? data.errorLog.filter(isErrorEntry) : [],
       bookmarks: Array.isArray(data.bookmarks) ? data.bookmarks.filter((b): b is string => typeof b === "string") : [],
       indexChecks: isRecord(data.indexChecks) ? sanitizeIndexChecks(data.indexChecks) : {},
@@ -109,10 +113,21 @@ function structuredCloneSafe(p: ProgressState): ProgressState {
   return {
     ...p,
     completedSteps: { ...p.completedSteps },
+    checklists: Object.fromEntries(Object.entries(p.checklists).map(([k, v]) => [k, [...v]])),
     errorLog: p.errorLog.map((e) => ({ ...e })),
     bookmarks: [...p.bookmarks],
     indexChecks: { ...p.indexChecks },
   };
+}
+
+function sanitizeBoolArrays(rec: Record<string, unknown>): Record<string, boolean[]> {
+  const out: Record<string, boolean[]> = {};
+  for (const [k, v] of Object.entries(rec)) {
+    if (Array.isArray(v) && v.every((b) => typeof b === "boolean")) {
+      out[k] = v.map((b) => b);
+    }
+  }
+  return out;
 }
 
 function sanitizeCompleted(rec: Record<string, unknown>): Record<string, { at: string; checklist: boolean[] }> {
@@ -222,15 +237,23 @@ export function resetStartDay(): void {
 
 export function setChecklist(stepId: string, checklist: boolean[]): void {
   update((p) => {
-    const prev = p.completedSteps[stepId];
-    if (prev) p.completedSteps[stepId] = { ...prev, checklist };
+    p.checklists[stepId] = checklist;
     return p;
   });
 }
 
 export function getChecklist(stepId: string, fallbackLen = 5): boolean[] {
   const p = read();
-  return p.completedSteps[stepId]?.checklist ?? Array.from({ length: fallbackLen }, () => false);
+  return p.checklists[stepId] ?? Array.from({ length: fallbackLen }, () => false);
+}
+
+export function setChecklistItem(stepId: string, idx: number, len: number, val: boolean): void {
+  update((p) => {
+    const cur = p.checklists[stepId] ?? Array.from({ length: len }, () => false);
+    if (idx >= 0 && idx < cur.length) cur[idx] = val;
+    p.checklists[stepId] = cur;
+    return p;
+  });
 }
 
 export function completeStep(stepId: string, checklistLen = 5): void {
