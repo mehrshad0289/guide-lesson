@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "prebuild": "node scripts/build-content.mjs",
+    "content:build": "node scripts/build-content.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

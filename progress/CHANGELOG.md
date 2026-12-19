@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## ۱۴۰۵/۰۹/۲۹ — phase-9/unit-3
+
+- ساخت `scripts/build-content.mjs` — مولد نمایهٔ دادهٔ اپ از `plan/step-index.md` و `config/books-registry.md`
+- اعتبارسنجی دروازه‌ای: دقیقاً ۴۰۰ ردیف یکتا؛ روزهای ۱–۴۰ هرکدام دقیقاً ۱۰ استپ؛ برگهٔ و فایل روز هر استپ موجود و غیرخالی؛ درس هر ردیف در فهرست ۹ کتاب فعال
+- خروجی‌ها در `src/data/generated/` (gitignored): steps.json (۱۲۳KB فقط نمایه)، books.json، docs.json (۲۵ سند)، meta.json با sha12 مرجع
+- توزیع نوع استپ‌ها تأیید شد: ۱۸۰ یادگیری اول؛ ۵۵+۵۵+۵۵ مرور ۱/۳/۷روزه؛ ۲۹ تمرین/آزمونک؛ ۲۶ شبیه‌ساز = ۴۰۰
+- `prebuild` به package.json وصل شد تا هر build از مرجع تازه تولید شود (تک‌منبع حقیقت)
+- **واحد بعدی: `phase-9/unit-4` (پارسر Markdown فارسی + رندر برگه + تست).**
+
 ## ۱۴۰۵/۰۹/۲۹ — phase-9/unit-2
 
 - اسکلت Next.js 16.5.3 + React 19 + TypeScript strict در ریشهٔ مخزن؛ `output: "export"` سازگار با Vercel
