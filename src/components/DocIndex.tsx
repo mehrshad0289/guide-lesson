@@ -25,9 +25,11 @@ export function DocIndex({
   }
   return (
     <>
-      <Card flat>
-        <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{intro}</p>
-      </Card>
+      {intro && (
+        <Card flat>
+          <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{intro}</p>
+        </Card>
+      )}
       <div style={{ display: "grid", gap: 10 }}>
         {docs.map((d: DocData) => (
           <Link key={`${d.section}/${d.id}`} href={`/docs/${d.section}/${d.id}/`} className="ds-steprow">
