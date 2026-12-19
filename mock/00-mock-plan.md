@@ -53,14 +53,14 @@ mock/<book-id>-mock.md
 
 | درس | فایل | وضعیت |
 | --- | --- | --- |
-| zist-3 | `mock/zist-3-mock.md` | این فاز ساخته می‌شود |
-| riazi-3 | `mock/riazi-3-mock.md` | این فاز ساخته می‌شود |
-| fizik-3 | `mock/fizik-3-mock.md` | این فاز ساخته می‌شود |
-| shimi-3 | `mock/shimi-3-mock.md` | این فاز ساخته می‌شود |
-| zamin-shenasi | `mock/zamin-shenasi-mock.md` | این فاز ساخته می‌شود |
-| farsi-3 | `mock/farsi-3-mock.md` | این فاز ساخته می‌شود |
-| arabi-3 | `mock/arabi-3-mock.md` | این فاز ساخته می‌شود |
-| english-3 | `mock/english-3-mock.md` | این فاز ساخته می‌شود |
-| din-3 | `mock/din-3-mock.md` | این فاز ساخته می‌شود |
+| zist-3 | `mock/zist-3-mock.md` | DONE — پوش شد |
+| riazi-3 | `mock/riazi-3-mock.md` | DONE — پوش شد |
+| fizik-3 | `mock/fizik-3-mock.md` | DONE — پوش شد |
+| shimi-3 | `mock/shimi-3-mock.md` | DONE — پوش شد |
+| zamin-shenasi | `mock/zamin-shenasi-mock.md` | DONE — پوش شد |
+| farsi-3 | `mock/farsi-3-mock.md` | DONE — پوش شد |
+| arabi-3 | `mock/arabi-3-mock.md` | DONE — پوش شد |
+| english-3 | `mock/english-3-mock.md` | DONE — پوش شد |
+| din-3 | `mock/din-3-mock.md` | DONE — پوش شد |
 
-پس از ساخت ۹ برگه، ممیزی فاز در `mock/phase-7-audit.md` نوشته و پوش می‌شود.
+ممیزی فاز در `mock/phase-7-audit.md` نوشته و پوش شد: PASS — ۸ از ۸ چک؛ ۳۹۶ ردیف نقشهٔ سؤال عیناً تطبیق شد.
