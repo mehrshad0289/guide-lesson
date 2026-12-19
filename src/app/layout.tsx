@@ -13,6 +13,19 @@ export const metadata: Metadata = {
   description:
     "اپلیکیشن آموزشی ۴۰روزهٔ آمادگی امتحان نهایی پایهٔ دوازدهم تجربی: ۴۰۰ استپ ۵۰دقیقه‌ای، مرور فاصله‌دار، شبیه‌ساز کامل نهایی و کتابچهٔ آماده‌سازی — همهٔ پیشرفت روی دستگاه خودت ذخیره می‌شود.",
   applicationName: "راهنمای امتحان نهایی",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "راهنمای نهایی",
+  },
   robots: { index: true, follow: true },
 };
 

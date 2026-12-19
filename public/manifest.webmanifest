@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "راهنمای امتحان نهایی — کتابچهٔ ۴۰روزه",
+  "short_name": "راهنمای نهایی",
+  "description": "۴۰۰ استپ ۵۰دقیقه‌ای در ۴۰ روز متوالی برای امتحان نهایی دوازدهم تجربی؛ با تایمر، مرور فاصله‌دار، شبیه‌ساز و دفتر غلط. پیشرفت فقط روی دستگاه.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0f766e",
+  "background_color": "#f6f8f8",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

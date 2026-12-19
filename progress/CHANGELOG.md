@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## ۱۴۰۵/۰۹/۲۹ — phase-11/unit-1
+
+- `public/manifest.webmanifest` — نام/شرح فارسی، dir=rtl، standalone، theme #0f766e، سه آیکون (any ۱۹۲/۵۱۲ + maskable ۵۱۲)
+- `scripts/generate-icons.py` — تولید ۴ آیکون PNG محلی با PIL و فونت وزیرمتن (کتابچه + «۴۰»)؛ یک‌بار ساخته و commit شد؛ بدون سرویس خارجی؛ چک غیرخالی بودن + بازبینی چشمی
+- layout: manifest + icons + appleWebApp در متادیتا؛ تأیید لینک در HTML خروجی
+- build/tsc/eslint سبز؛ `out/icons/` و `out/manifest.webmanifest` در خروجی استاتیک
+- **واحد بعدی: `phase-11/unit-2` (Service Worker نسخه‌دار + آفلاین).**
+
 ## ۱۴۰۵/۰۹/۲۹ — phase-10/unit-7 (فاز ۱۰ بسته شد)
 
 - ممیزی واقعی فاز ۱۰ با ۱۴ چک شواهدمحور → **PASS ۱۴/۱۴** (`audits/phase-10-audit.md`)
