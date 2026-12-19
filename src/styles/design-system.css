@@ -1,0 +1,383 @@
+/* ============================================================
+   design-system.css — لایهٔ سیستم طراحی روی globals.css (فاز ۹/۵)
+   همهٔ کامپوننت‌های رابط: کارت، دکمه، نشان، نوار/حلقهٔ پیشرفت،
+   ردیف استپ، حالت خالی. موبایل‌فرست، کنتراست کافی، بدون شلوغی.
+   ============================================================ */
+
+:root {
+  /* رنگ‌های مکمل برای نوع استپ‌ها */
+  --blue: #1d4ed8;
+  --blue-soft: #e3ecfd;
+  --purple: #6d28d9;
+  --purple-soft: #ede9fe;
+
+  /* حلقهٔ فوکوس برای دسترسی‌پذیری */
+  --focus: 0 0 0 3px rgba(15, 118, 110, 0.35);
+
+  /* ارتفاع نوار پایین */
+  --nav-h: 62px;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- کارت ---------- */
+.ds-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-4);
+}
+
+.ds-card--flat {
+  box-shadow: none;
+}
+
+.ds-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.ds-card__title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* ---------- عنوان بخش ---------- */
+.ds-section {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 var(--space-3);
+}
+
+.ds-section h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.ds-section .ds-hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+/* ---------- دکمه‌ها ---------- */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.04s ease;
+  user-select: none;
+}
+
+.ds-btn:active {
+  transform: translateY(1px);
+}
+
+.ds-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-btn--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.ds-btn--primary:hover {
+  background: var(--primary-strong);
+}
+
+.ds-btn--ghost {
+  background: transparent;
+}
+
+.ds-btn--ghost:hover {
+  background: var(--surface-2);
+}
+
+.ds-btn--danger {
+  background: var(--danger-soft);
+  border-color: transparent;
+  color: var(--danger);
+}
+
+.ds-btn--block {
+  width: 100%;
+}
+
+.ds-btn--lg {
+  padding: 14px 22px;
+  font-size: 16px;
+}
+
+/* ---------- نشان‌ها ---------- */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.9;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.ds-badge--learn {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  border-color: transparent;
+}
+
+.ds-badge--review {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-color: transparent;
+}
+
+.ds-badge--drill {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+.ds-badge--mock {
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-color: transparent;
+}
+
+.ds-badge--done {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: transparent;
+}
+
+/* ---------- نوار پیشرفت ---------- */
+.ds-progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.ds-progress__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--primary), var(--primary-strong));
+  transition: width 0.4s ease;
+}
+
+.ds-progress__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+
+/* ---------- حلقهٔ پیشرفت ---------- */
+.ds-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.ds-ring svg {
+  transform: rotate(-90deg);
+}
+
+.ds-ring__circle {
+  fill: none;
+  stroke: var(--surface-2);
+}
+
+.ds-ring__value {
+  fill: var(--primary);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.ds-ring__label {
+  position: absolute;
+  text-align: center;
+  font-weight: 800;
+  color: var(--primary-strong);
+  line-height: 1.4;
+}
+
+.ds-ring__label small {
+  display: block;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* ---------- ردیف استپ ---------- */
+.ds-steprow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: background 0.15s ease;
+}
+
+a.ds-steprow:hover {
+  background: var(--surface-2);
+}
+
+.ds-steprow__num {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.ds-steprow--done .ds-steprow__num {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.ds-steprow__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-steprow__title {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.ds-steprow__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.ds-steprow__arrow {
+  flex: none;
+  color: var(--ink-3);
+  font-size: 18px;
+}
+
+.ds-steprow--done .ds-steprow__title {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--ok);
+  text-decoration-thickness: 1.5px;
+}
+
+/* ---------- آمار ---------- */
+.ds-stat {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.ds-stat__value {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--primary-strong);
+}
+
+.ds-stat__label {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ---------- حالت خالی ---------- */
+.ds-empty {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  color: var(--ink-3);
+}
+
+.ds-empty__icon {
+  font-size: 30px;
+  margin-bottom: var(--space-2);
+  opacity: 0.7;
+}
+
+.ds-empty__title {
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+
+/* ---------- چک‌باکس تعاملی ---------- */
+.ds-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+  user-select: none;
+  font-size: 14.5px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ds-check:hover {
+  background: var(--surface-2);
+}
+
+.ds-check input {
+  accent-color: var(--primary);
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- شبکهٔ آمار ---------- */
+.ds-grid-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+@media (max-width: 380px) {
+  .ds-grid-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
