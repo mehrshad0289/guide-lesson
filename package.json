@@ -13,6 +13,7 @@
     "content:build": "node scripts/build-content.mjs",
     "postbuild": "node scripts/generate-sw.mjs",
     "sw:generate": "node scripts/generate-sw.mjs",
+    "steps:scan": "node scripts/step-quality-scan.mjs",
     "qa": "node scripts/qa-final.mjs"
   },
   "dependencies": {
