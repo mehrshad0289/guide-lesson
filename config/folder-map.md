@@ -66,3 +66,43 @@ handbook/day-40.md
 handbook/FULL-HANDBOOK.md
 handbook/phase-5-audit.md
 ```
+
+## مرور فاصله‌دار — فاز ۶
+
+```text
+review/00-review-plan.md
+review/round-1-routes-sciences.md
+review/round-1-routes-languages.md
+review/round-2-error-protocol.md
+review/round-3-drill-formula.md
+review/round-3-drill-terms.md
+review/phase-6-audit.md
+```
+
+## شبیه‌ساز کامل — فاز ۷
+
+```text
+mock/00-mock-plan.md
+mock/zist-3-mock.md
+mock/riazi-3-mock.md
+mock/fizik-3-mock.md
+mock/shimi-3-mock.md
+mock/zamin-shenasi-mock.md
+mock/farsi-3-mock.md
+mock/arabi-3-mock.md
+mock/english-3-mock.md
+mock/din-3-mock.md
+mock/phase-7-audit.md
+```
+
+## آماده‌سازی نهایی — فاز ۸
+
+```text
+check/00-check-plan.md
+check/master-index-400.md
+check/figure-drill-sciences.md
+check/figure-drill-books.md
+check/error-log-guide.md
+check/exam-day-protocol.md
+check/phase-8-audit.md
+```
