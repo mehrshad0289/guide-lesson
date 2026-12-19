@@ -230,6 +230,44 @@ const docs = parseDocs();
 // هش محتوای مرجع برای ردیابی نسخهٔ داده
 const idxSha = createHash("sha256").update(readFileSync(join(ROOT, "plan/step-index.md"))).digest("hex").slice(0, 12);
 
+
+/* ---------- ۵) نمایهٔ جستجوی تمام‌متن ---------- */
+
+function faNorm(s) {
+  return String(s)
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[\u064B-\u0652\u0670]/g, "")
+    .replace(/\u200c/g, " ")
+    .replace(/\s+/g, " ")
+    .toLowerCase()
+    .trim();
+}
+
+function buildSearchIndex() {
+  const entries = [];
+  for (const r of steps) {
+    const text = readRepo(r.sheetPath) ?? "";
+    entries.push({
+      id: r.id,
+      href: `/step/${String(r.day).padStart(2, "0")}/${String(r.n).padStart(2, "0")}/`,
+      title: `${r.sheetTitle} — ${r.id}`,
+      section: "steps",
+      text: faNorm(text),
+    });
+  }
+  for (const d of docs) {
+    const text = readRepo(d.path) ?? "";
+    entries.push({ id: `${d.section}/${d.id}`, href: `/docs/${d.section}/${d.id}/`, title: d.title, section: d.section, text: faNorm(text) });
+  }
+  writeFileSync(join(OUT_PUBLIC, "search-index.json"), JSON.stringify(entries), "utf8");
+  return entries.length;
+}
+
+const OUT_PUBLIC = join(ROOT, "public");
+mkdirSync(OUT_PUBLIC, { recursive: true });
+const searchCount = buildSearchIndex();
+
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, "steps.json"), JSON.stringify(steps, null, 1), "utf8");
 writeFileSync(join(OUT, "books.json"), JSON.stringify(books, null, 1), "utf8");
@@ -252,4 +290,5 @@ writeFileSync(
   "utf8",
 );
 
+console.log(`✓ نمایهٔ جستجو: ${searchCount} ردیف تمام‌متن در public/search-index.json`);
 console.log(`✓ محتوا تولید شد: ${steps.length} استپ، ۴۰ روز، ${activeIds.length} کتاب فعال، ${docs.length} سند (step-index sha12=${idxSha})`);

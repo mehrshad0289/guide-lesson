@@ -44,7 +44,12 @@ const pages = urls
     return dir === "" ? "/" : `/${dir}/`;
   });
 const immutable = urls.filter(
-  (u) => u.startsWith("/_next/static/") || u.startsWith("/icons/") || u === "/manifest.webmanifest" || u === "/offline.html",
+  (u) =>
+    u.startsWith("/_next/static/") ||
+    u.startsWith("/icons/") ||
+    u === "/manifest.webmanifest" ||
+    u === "/offline.html" ||
+    u === "/search-index.json",
 );
 
 const precache = [...new Set(["/", "/offline.html", ...pages, ...immutable])];

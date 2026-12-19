@@ -35,3 +35,4 @@ next-env.d.ts
 src/data/generated/
 .vercel/
 .md-cache/
+public/search-index.json
