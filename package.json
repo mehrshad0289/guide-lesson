@@ -5,14 +5,15 @@
   "description": "اپلیکیشن آموزشی ۴۰روزهٔ امتحان نهایی — PWA ساخته‌شده روی محتوای همین مخزن",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/clean-out.mjs && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "prebuild": "node scripts/build-content.mjs",
     "content:build": "node scripts/build-content.mjs",
     "postbuild": "node scripts/generate-sw.mjs",
-    "sw:generate": "node scripts/generate-sw.mjs"
+    "sw:generate": "node scripts/generate-sw.mjs",
+    "qa": "node scripts/qa-final.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
