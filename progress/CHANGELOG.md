@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## ۱۴۰۵/۰۹/۲۹ — phase-9/unit-2
+
+- اسکلت Next.js 16.5.3 + React 19 + TypeScript strict در ریشهٔ مخزن؛ `output: "export"` سازگار با Vercel
+- RTL کامل (`lang="fa" dir="rtl"`) + فونت وزیرمتن از بستهٔ npm (woff2 محلی، بدون CDN خارجی)
+- `src/styles/globals.css` با توکن‌های طراحی (پالت آرام سبزآبی، ریتم فاصله، کارت/دکمه/نشان پایه)
+- ESLint فلت با `eslint-config-next`؛ `npm run build` و `tsc --noEmit` و `eslint` همگی سبز؛ فونت در خروجی استاتیک جاسازی شد
+- `.gitignore` اضافه شد: `node_modules/` و `.next/` و `out/` و `src/data/generated/` و `next-env.d.ts`
+- **واحد بعدی: `phase-9/unit-3` (مولد داده از step-index و books-registry).**
+
 ## ۱۴۰۵/۰۹/۲۹ — phase-9/unit-1 (نشست هجدهم باز شد)
 
 - فرمان کتبی جدید کارفرما ثبت شد: «سه مرحلهٔ بعد، هفت مورد پشت‌سرهم، پوش روی گیت» — در `config/plan-config.md`

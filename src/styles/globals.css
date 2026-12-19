@@ -1,0 +1,210 @@
+/* ============================================================
+   globals.css — توکن‌های طراحی و استایل پایه (RTL، موبایل‌فرست)
+   پالت آرامش‌بخش آموزشی؛ بدون فشار روانی (مستر پرامپت بند ۹)
+   ============================================================ */
+
+:root {
+  /* رنگ‌ها — سبزآبی آرام + سطح‌های خنثی */
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --surface-2: #eef4f3;
+  --border: #dfe8e6;
+  --ink: #1c2a29;
+  --ink-2: #4a5d5b;
+  --ink-3: #7b8c8a;
+  --primary: #0f766e;
+  --primary-strong: #0b5d57;
+  --primary-soft: #d9efec;
+  --accent: #b45309;
+  --accent-soft: #fdf0e0;
+  --ok: #166534;
+  --ok-soft: #e3f4e8;
+  --danger: #b3261e;
+  --danger-soft: #fdecec;
+
+  /* تایپوگرافی */
+  --font: "Vazirmatn", "Tahoma", sans-serif;
+
+  /* ریتم و فاصله */
+  --radius: 14px;
+  --radius-sm: 9px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --maxw: 760px;
+
+  --shadow-1: 0 1px 2px rgba(15, 40, 38, 0.06), 0 1px 6px rgba(15, 40, 38, 0.05);
+  --shadow-2: 0 2px 6px rgba(15, 40, 38, 0.08), 0 6px 18px rgba(15, 40, 38, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.9;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-strong);
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.6;
+  margin: 0 0 var(--space-3);
+  font-weight: 700;
+}
+
+/* چیدمان پوستهٔ اپ */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-header__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.app-header__brand {
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.app-header__brand span {
+  color: var(--primary);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) calc(var(--space-6) + 56px);
+}
+
+.app-footer {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+/* کارت پایه */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.card__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-bottom: var(--space-3);
+}
+
+/* نشان (badge) */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--border);
+}
+
+.badge--primary {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  border-color: transparent;
+}
+
+/* دکمه */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.btn:hover {
+  background: var(--surface-2);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--primary-strong);
+}
+
+/* حالت بارگذاری و خطا — الزام مستر پرامپت: هیچ صفحه‌ای بدون حالت خالی نباشد */
+.empty-state {
+  text-align: center;
+  color: var(--ink-3);
+  padding: var(--space-6) var(--space-4);
+  font-size: 14.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

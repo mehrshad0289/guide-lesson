@@ -1,0 +1,45 @@
+import type { Metadata, Viewport } from "next";
+import "vazirmatn/Vazirmatn-Variable-font-face.css";
+import "@/styles/globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "راهنمای امتحان نهایی — کتابچهٔ ۴۰روزه",
+    template: "%s | راهنمای امتحان نهایی",
+  },
+  description:
+    "اپلیکیشن آموزشی ۴۰روزهٔ آمادگی امتحان نهایی پایهٔ دوازدهم تجربی: ۴۰۰ استپ ۵۰دقیقه‌ای، مرور فاصله‌دار، شبیه‌ساز کامل نهایی و کتابچهٔ آماده‌سازی — همهٔ پیشرفت روی دستگاه خودت ذخیره می‌شود.",
+  applicationName: "راهنمای امتحان نهایی",
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0f766e",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="fa" dir="rtl">
+      <body>
+        <div className="app-shell">
+          <header className="app-header">
+            <div className="app-header__inner">
+              <div className="app-header__brand">
+                راهنمای <span>امتحان نهایی</span>
+              </div>
+              <span className="badge badge--primary">۴۰ روز · ۴۰۰ استپ</span>
+            </div>
+          </header>
+          <main className="app-main">{children}</main>
+          <footer className="app-footer">
+            کتابچهٔ راهنمای ۴۰روزه · بدون نیاز به حساب کاربری · پیشرفت فقط روی دستگاه تو
+          </footer>
+        </div>
+      </body>
+    </html>
+  );
+}

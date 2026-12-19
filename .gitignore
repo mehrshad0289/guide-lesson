@@ -25,3 +25,12 @@ Desktop.ini
 # Large exam scans can be linked; keep indexes in git
 sources/exams/**/*.pdf
 sources/exams/**/*.zip
+
+# App (phase 9+) — dependencies, build output, generated data stay out of git
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+src/data/generated/
+.vercel/
