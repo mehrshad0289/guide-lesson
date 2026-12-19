@@ -51,6 +51,7 @@ export default function RootLayout({
               </div>
               <span className="badge badge--primary">۴۰ روز · ۴۰۰ استپ</span>
               <OfflineBadge />
+              <a href="/settings/" aria-label="تنظیمات" style={{ marginInlineStart: "auto", color: "var(--ink-2)", fontSize: 18 }}>⚙</a>
             </div>
           </header>
           <main className="app-main">{children}</main>
