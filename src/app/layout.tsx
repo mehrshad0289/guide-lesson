@@ -4,7 +4,8 @@ import "@/styles/globals.css";
 import "@/styles/markdown.css";
 import "@/styles/design-system.css";
 import { BottomNav } from "@/components/BottomNav";
-import { SWRegister } from "@/components/SWRegister";
+import { SWManager } from "@/components/SWManager";
+import { OfflineBadge } from "@/components/OfflineBadge";
 
 export const metadata: Metadata = {
   title: {
@@ -49,11 +50,12 @@ export default function RootLayout({
                 راهنمای <span>امتحان نهایی</span>
               </div>
               <span className="badge badge--primary">۴۰ روز · ۴۰۰ استپ</span>
+              <OfflineBadge />
             </div>
           </header>
           <main className="app-main">{children}</main>
           <BottomNav />
-          <SWRegister />
+          <SWManager />
           <footer className="app-footer">
             کتابچهٔ راهنمای ۴۰روزه · بدون نیاز به حساب کاربری · پیشرفت فقط روی دستگاه تو
           </footer>

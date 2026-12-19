@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## ۱۴۰۵/۰۹/۲۹ — phase-11/unit-3
+
+- `src/components/SWManager.tsx` — ثبت SW + بنر به‌روزرسانی امن: تشخیص waiting worker، فعال‌سازی فقط با کلیک (SKIP_WAITING)، reload یک‌باره با گارد reloading، «بعداً» برای رد کردن
+- `src/components/OfflineBadge.tsx` — نشان «آفلاین — از حافظهٔ دستگاه» با useSyncExternalStore روی navigator.onLine (سرور آنلاین فرض؛ بدون mismatch)؛ در هدر
+- SWRegister.tsx حذف و در SWManager ادغام شد؛ build + tsc + eslint سبز
+- **واحد بعدی: `phase-11/unit-4` (/settings پشتیبان‌گیری/بازیابی).**
+
 ## ۱۴۰۵/۰۹/۲۹ — phase-11/unit-2
 
 - `scripts/generate-sw.mjs` (postbuild) — تولید `out/sw.js` نسخه‌دار با هش لیست؛ precache ۴۹۸ آدرس (~۸۶۴KB) شامل همهٔ ۴۷۳ صفحه؛ اعتبارسنجی: همهٔ مسیرهای حیاتی در لیست، بدون اسلش دوبل، node --check PASS
