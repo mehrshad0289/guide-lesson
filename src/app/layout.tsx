@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "vazirmatn/Vazirmatn-Variable-font-face.css";
 import "@/styles/globals.css";
+import "@/styles/markdown.css";
 
 export const metadata: Metadata = {
   title: {

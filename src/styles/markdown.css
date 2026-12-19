@@ -1,0 +1,133 @@
+/* ============================================================
+   markdown.css — استایل رندر محتوای فارسی (برگهٔ استپ، اسناد)
+   خوانایی بالا، جدول‌های قابل‌لمس روی موبایل، چک‌لیست واضح
+   ============================================================ */
+
+.md {
+  font-size: 15.5px;
+  line-height: 2;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.md-h1 {
+  font-size: 21px;
+  font-weight: 800;
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--primary-strong);
+}
+
+.md-h2 {
+  font-size: 17.5px;
+  font-weight: 700;
+  margin: var(--space-5) 0 var(--space-2);
+  padding-block: var(--space-1);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.md-h3,
+.md-h4,
+.md-h5 {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--ink-2);
+}
+
+.md-p {
+  margin: 0 0 var(--space-3);
+}
+
+/* لیست‌ها */
+.md-list {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+}
+
+.md-list li {
+  position: relative;
+  padding-inline-start: 1.6em;
+  margin-bottom: var(--space-1);
+}
+
+.md-list .md-list {
+  margin: var(--space-1) 0 var(--space-1);
+}
+
+.md-list--ordered .md-marker {
+  font-weight: 700;
+  color: var(--primary-strong);
+}
+
+.md-marker {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  min-width: 1.4em;
+}
+
+/* چک‌باکس نمایشی (تعامل در فاز ۱۰ اضافه می‌شود) */
+.md-check {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 1.7px solid var(--ink-3);
+  border-radius: 5px;
+  margin-inline-end: 6px;
+  vertical-align: -0.12em;
+  background: var(--surface);
+}
+
+.md-check--on {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* جدول‌ها */
+.md-tablewrap {
+  overflow-x: auto;
+  margin: 0 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.md-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 420px;
+  font-size: 13.8px;
+  line-height: 1.9;
+}
+
+.md-table th {
+  background: var(--surface-2);
+  font-weight: 700;
+  color: var(--ink-2);
+  text-align: start;
+  padding: 8px 10px;
+  border-bottom: 1.5px solid var(--border);
+  white-space: nowrap;
+}
+
+.md-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  text-align: start;
+}
+
+.md-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* متمایزکننده */
+.md-hr {
+  border: none;
+  border-top: 1.5px dashed var(--border);
+  margin: var(--space-5) 0;
+}
