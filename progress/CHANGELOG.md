@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## ۱۴۰۵/۰۹/۲۹ — phase-6/unit-3
+
+- ساخت `review/round-1-routes-languages.md` — مسیر R1-۳۱ تا R1-۵۵ برای چهار درس حافظه‌ای و متنی: farsi-3 (۸ فصل + ستایش/نیایش داخل ch-01 و ch-08)؛ arabi-3 (۴ درس)؛ english-3 (۳ درس)؛ din-3 (۱۰ درس)
+- همان ساختار بلوک‌های علوم: جدول بازگویی بخش‌ها با صفحه، ردیف‌های exam-index، شمار شکل‌ها، لنگر برگهٔ مرور ۷روزه از step-index
+- با این واحد مسیر کامل دور ۱ (۵۵ فصل) بسته شد
+- **واحد بعدی: `phase-6/unit-4` (round-2-error-protocol).**
+
 ## ۱۴۰۵/۰۹/۲۹ — phase-6/unit-2
 
 - ساخت `review/round-1-routes-sciences.md` — مسیر R1-۰۱ تا R1-۳۰ برای پنج کتاب علوم: zist-3 (۸ فصل)؛ riazi-3 (۷)؛ fizik-3 (۴)؛ shimi-3 (۴)؛ zamin-shenasi (۷)
