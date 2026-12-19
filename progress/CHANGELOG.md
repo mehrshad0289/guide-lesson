@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## ۱۴۰۵/۰۹/۲۹ — phase-10/unit-1
+
+- `src/lib/progress.ts` — store کامل روی localStorage نسخه‌دار `gu:progress:v1`: startedAtDay، lastStepId (ادامه از آخرین نقطه)، completedSteps با چک‌لیست، دفتر غلط (سه ستون دور ۲)، نشان‌ها، نمایهٔ سه‌ستونه فاز ۸، تایمر؛ sanitize دفاعی برای هر دادهٔ خراب؛ همگامی چندزبانه‌ای با storage event؛ export/import نسخه‌دار؛ resetAll
+- `src/lib/useProgress.ts` — هوک useSyncExternalStore با اسنپ‌شات سرورِ خالی (بدون hydration mismatch)
+- `scripts/test-progress.mjs` — ۲۰ چک واقعی با mock localStorage: شروع/تکمیل/چک‌لیست/لغو/غلط/نشان/نمایه/تایمر/پشتیبان/بازیابی/دادهٔ خراب → PASS
+- build + tsc + eslint سبز
+- **واحد بعدی: `phase-10/unit-2` (داشبورد).**
+
 ## ۱۴۰۵/۰۹/۲۹ — phase-9/unit-7 (فاز ۹ بسته شد)
 
 - ممیزی واقعی فاز ۹ با ۱۵ چک شواهدمحور → **PASS ۱۵/۱۵** (`audits/phase-9-audit.md`)
