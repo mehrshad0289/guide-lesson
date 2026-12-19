@@ -6,8 +6,8 @@
 
 - فرمان کتبی جدید کارفرما: «سه مرحلهٔ بعد انجام و پوش روی گیت؛ هفت مورد پشت‌سرهم»
 - مأموریت: ساخت **محصول PWA** (مستر پرامپت بند ۵ و ۸ و ۱۹ فازهای C/D/F) — سه فاز ۹ و ۱۰ و ۱۱؛ هرکدام ۷ واحد؛ جزئیات و قواعد: `config/plan-config.md` فرمان نشست هجدهم + `ARCHITECTURE.md`
-- آخرین واحد تمام‌شده: `phase-11/unit-1` — Manifest کامل + ۴ آیکون PNG محلی (تولید با `scripts/generate-icons.py` از فونت وزیرمتن) + متادیتای نصب در layout؛ تأیید در HTML خروجی
-- واحد بعدی: `phase-11/unit-2` — Service Worker نسخه‌دار: `scripts/generate-sw.mjs` (postbuild → precache لیست از out/) + `public/offline.html` + ثبت SW در layout؛ استراتژی: navigation cache-first→network→offline.html؛ _next/static cache-first؛ بقیه stale-while-revalidate
+- آخرین واحد تمام‌شده: `phase-11/unit-2` — SW نسخه‌دار سبز: precache ۴۹۸ آدرس (~۸۶۴KB: همهٔ ۴۷۳ صفحه + استاتیک + آیکون + manifest + offline.html)؛ navigate cache-first→network→offline.html؛ immutable cache-first؛ بقیه stale-while-revalidate؛ skipWaiting فقط با پیام بنر (واحد ۱۱-۳)
+- واحد بعدی: `phase-11/unit-3` — بنر به‌روزرسانی امن (SKIP_WAITING + reload یک‌باره روی controllerchange) + نشان آنلاین/آفلاین در هدر
 - هش‌های فاز ۱۰: 10-1=`c8365f0`؛ 10-2=`fdbd111`؛ 10-3=`11f5913`؛ 10-4=`7b12ac3`؛ 10-5=`900afd7`؛ 10-6=`4c8cf0f`؛ 10-7=کامیت همین ممیزی
 - هش‌های فاز ۹: 9-1=`7a20735`؛ 9-2=`a8a287a`؛ 9-3=`736f927`؛ 9-4=`a2f3bf1`؛ 9-5=`905dd3a`؛ 9-6=`32e0a96`؛ 9-7=کامیت همین ممیزی
 - شاخه: `main` ردیابی `origin/main`

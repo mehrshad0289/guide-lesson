@@ -4,6 +4,7 @@ import "@/styles/globals.css";
 import "@/styles/markdown.css";
 import "@/styles/design-system.css";
 import { BottomNav } from "@/components/BottomNav";
+import { SWRegister } from "@/components/SWRegister";
 
 export const metadata: Metadata = {
   title: {
@@ -52,6 +53,7 @@ export default function RootLayout({
           </header>
           <main className="app-main">{children}</main>
           <BottomNav />
+          <SWRegister />
           <footer className="app-footer">
             کتابچهٔ راهنمای ۴۰روزه · بدون نیاز به حساب کاربری · پیشرفت فقط روی دستگاه تو
           </footer>

@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "prebuild": "node scripts/build-content.mjs",
-    "content:build": "node scripts/build-content.mjs"
+    "content:build": "node scripts/build-content.mjs",
+    "postbuild": "node scripts/generate-sw.mjs",
+    "sw:generate": "node scripts/generate-sw.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

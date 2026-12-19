@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## ۱۴۰۵/۰۹/۲۹ — phase-11/unit-2
+
+- `scripts/generate-sw.mjs` (postbuild) — تولید `out/sw.js` نسخه‌دار با هش لیست؛ precache ۴۹۸ آدرس (~۸۶۴KB) شامل همهٔ ۴۷۳ صفحه؛ اعتبارسنجی: همهٔ مسیرهای حیاتی در لیست، بدون اسلش دوبل، node --check PASS
+- استراتژی‌ها: navigate cache-first→network→`offline.html`؛ `_next/static`+آیکون+manifest cache-first؛ بقیهٔ same-origin stale-while-revalidate؛ فقط GET و same-origin
+- `public/offline.html` — صفحهٔ آفلاین خودکفا RTL آرام با دکمهٔ «به خانه برو»
+- `src/components/SWRegister.tsx` — ثبت SW با updateViaCache:'none'؛ متصل به layout
+- باگ رفع‌شده در همین واحد: اسلش دوبل در نگاشت صفحات precache (با چک خودکار اسناد)
+- **واحد بعدی: `phase-11/unit-3` (بنر به‌روزرسانی امن + نشان آفلاین).**
+
 ## ۱۴۰۵/۰۹/۲۹ — phase-11/unit-1
 
 - `public/manifest.webmanifest` — نام/شرح فارسی، dir=rtl، standalone، theme #0f766e، سه آیکون (any ۱۹۲/۵۱۲ + maskable ۵۱۲)
