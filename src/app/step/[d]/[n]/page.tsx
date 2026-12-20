@@ -11,6 +11,7 @@ import { TypeBadge } from "@/components/ui";
 import { StepTimer } from "@/components/StepTimer";
 import { StepActions } from "@/components/StepActions";
 import { StepQuestions } from "@/components/StepQuestions";
+import { StepWritten } from "@/components/StepWritten";
 
 export function generateStaticParams() {
   const out: Array<{ d: string; n: string }> = [];
@@ -83,6 +84,30 @@ function extractMandatoryQuestions(src: string): { rows: string[][]; hasAnswers:
   return { rows, hasAnswers };
 }
 
+/** درخواست خروجی مکتوب از متن خود برگه (فاز ۱۳ / واحد 13-5) */
+function extractWrittenPrompt(src: string): string[] {
+  const blocks = parseMarkdown(src);
+  const items: string[] = [];
+  let inWritten = false;
+  for (const b of blocks) {
+    if (b.kind === "heading" && b.level === 2) {
+      const t = b.inline.map((p) => p.text).join("");
+      inWritten = t.includes("خروجی مکتوب");
+      continue;
+    }
+    if (inWritten && b.kind === "list") {
+      const walk = (list: Array<import("@/lib/markdown").ListItem>) => {
+        for (const it of list) {
+          items.push(it.inline.map((p) => p.text).join("").trim());
+          walk(it.children);
+        }
+      };
+      walk(b.items);
+    }
+  }
+  return items.filter((s) => s !== "");
+}
+
 export default async function StepPage({
   params,
 }: {
@@ -105,6 +130,7 @@ export default async function StepPage({
   const blocks = parseMarkdown(src);
   const checklistItems = extractChecklistItems(src);
   const { rows: questionRows, hasAnswers } = extractMandatoryQuestions(src);
+  const writtenPrompt = extractWrittenPrompt(src);
 
   const siblings = getDay(day);
   const idx = siblings.findIndex((s) => s.n === num);
@@ -139,6 +165,8 @@ export default async function StepPage({
       {questionRows.length > 0 && (
         <StepQuestions stepId={row.id} rows={questionRows} hasAnswers={hasAnswers} />
       )}
+
+      <StepWritten stepId={row.id} promptLines={writtenPrompt} />
 
       <StepActions
         row={row}
