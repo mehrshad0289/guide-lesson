@@ -87,11 +87,13 @@ for (const f of htmlFiles) {
   while ((m = hrefRe.exec(html)) !== null) {
     const href = m[1];
     if (href.startsWith("//")) continue; // protocol-relative خارجی
+    // پارامترهای query و hash بخشی از مسیر خروجی استاتیک نیستند؛ فقط مسیر چک می‌شود (فاز ۱۳: لینک صفحهٔ کتاب با ?p=)
+    const path = href.split(/[?#]/)[0].replace(/&amp;/g, "&");
     let ok;
-    if (href === "/") ok = true;
-    else if (href.endsWith("/")) ok = pageUrls.has(href);
-    else ok = urls.has(href) || pageUrls.has(href);
-    if (!ok) broken.push(`${f.url} → ${href}`);
+    if (path === "/") ok = true;
+    else if (path.endsWith("/")) ok = pageUrls.has(path);
+    else ok = urls.has(path) || pageUrls.has(path);
+    if (!ok) broken.push(`${f.url} → ${path}`);
   }
 }
 check("هیچ لینک داخلی شکسته‌ای نیست", broken.length === 0, `${broken.length} مورد: ${broken.slice(0, 5).join(" | ")}`);

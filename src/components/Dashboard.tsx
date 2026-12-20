@@ -149,6 +149,14 @@ function QuickLinks({ openErrors }: { openErrors: number }) {
         </span>
         <span className="ds-steprow__arrow" aria-hidden="true">‹</span>
       </Link>
+      <Link href="/book/" className="ds-steprow">
+        <span className="ds-steprow__num" aria-hidden="true">▤</span>
+        <span className="ds-steprow__body">
+          <span className="ds-steprow__title">کتابخانهٔ کتاب درسی</span>
+          <span className="ds-steprow__meta"><span>PDF رسمی روی دستگاه و نمایشگر صفحهٔ کتاب</span></span>
+        </span>
+        <span className="ds-steprow__arrow" aria-hidden="true">‹</span>
+      </Link>
       <Link href="/errors/" className="ds-steprow">
         <span className="ds-steprow__num" aria-hidden="true">✎</span>
         <span className="ds-steprow__body">

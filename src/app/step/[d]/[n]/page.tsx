@@ -52,6 +52,13 @@ function extractChecklistItems(src: string): string[] {
   return items;
 }
 
+/** تبدیل رشتهٔ صفحات فارسی مثل «۴۰–۵۷» به صفحهٔ اول عددی */
+function firstBookPage(pages: string): number | null {
+  const en = pages.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+  const m = en.match(/(\d+)/);
+  return m ? Number(m[1]) : null;
+}
+
 export default async function StepPage({
   params,
 }: {
@@ -89,6 +96,13 @@ export default async function StepPage({
         <span className="ds-badge">
           {bookName(row.book)} · {row.chapter} · ص {row.pages}
         </span>
+        <Link
+          href={`/book/${row.book}/?p=${toFa(firstBookPage(row.pages) ?? 1)}&back=/step/${pad2(day)}/${pad2(num)}/&title=${encodeURIComponent(`استپ ${toFa(pad2(day))}–${toFa(pad2(num))}`)}`}
+          className="ds-btn ds-btn--ghost"
+          style={{ padding: "6px 12px", fontSize: 13 }}
+        >
+          کتاب ص {row.pages}
+        </Link>
       </div>
 
       <StepTimer stepId={row.id} />
