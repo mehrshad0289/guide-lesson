@@ -23,6 +23,12 @@ export type ErrorEntry = {
   at: string; // ISO
 };
 
+/** خروجی مکتوب ثبت‌شدهٔ یک استپ (فاز ۱۳ / واحد 13-5) */
+export type WrittenEntry = {
+  text: string;
+  at: string; // ISO
+};
+
 export type TimerState = {
   stepId: string;
   phase: "work" | "break";
@@ -42,6 +48,10 @@ export type ProgressState = {
   bookmarks: string[];
   indexChecks: Record<string, [boolean, boolean, boolean]>;
   timer: TimerState | null;
+  /** پاسخ‌های ثبت‌شدهٔ سؤال‌های اجباری — کلید `${stepId}#q${i}` (فاز ۱۳ / واحد 13-4) */
+  answers: Record<string, string>;
+  /** خروجی‌های مکتوب ثبت‌شدهٔ هر استپ — کلید stepId (فاز ۱۳ / واحد 13-5) */
+  written: Record<string, WrittenEntry[]>;
 };
 
 export const EMPTY_PROGRESS: ProgressState = {
@@ -54,6 +64,8 @@ export const EMPTY_PROGRESS: ProgressState = {
   bookmarks: [],
   indexChecks: {},
   timer: null,
+  answers: {},
+  written: {},
 };
 
 /* ---------- حافظهٔ mock-پذیر ---------- */
@@ -105,6 +117,8 @@ export function parseProgress(raw: string | null): ProgressState {
       bookmarks: Array.isArray(data.bookmarks) ? data.bookmarks.filter((b): b is string => typeof b === "string") : [],
       indexChecks: isRecord(data.indexChecks) ? sanitizeIndexChecks(data.indexChecks) : {},
       timer: isTimer(data.timer) ? data.timer : null,
+      answers: isRecord(data.answers) ? sanitizeStringMap(data.answers) : {},
+      written: isRecord(data.written) ? sanitizeWritten(data.written) : {},
     };
   } catch {
     return structuredCloneSafe(EMPTY_PROGRESS);
@@ -119,7 +133,30 @@ function structuredCloneSafe(p: ProgressState): ProgressState {
     errorLog: p.errorLog.map((e) => ({ ...e })),
     bookmarks: [...p.bookmarks],
     indexChecks: { ...p.indexChecks },
+    answers: { ...p.answers },
+    written: Object.fromEntries(Object.entries(p.written).map(([k, v]) => [k, v.map((e) => ({ ...e }))])),
   };
+}
+
+function sanitizeStringMap(rec: Record<string, unknown>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(rec)) {
+    if (typeof v === "string") out[k] = v;
+  }
+  return out;
+}
+
+function sanitizeWritten(rec: Record<string, unknown>): Record<string, WrittenEntry[]> {
+  const out: Record<string, WrittenEntry[]> = {};
+  for (const [k, v] of Object.entries(rec)) {
+    if (Array.isArray(v)) {
+      const list = v.filter(
+        (e): e is WrittenEntry => isRecord(e) && typeof e.text === "string" && typeof e.at === "string",
+      );
+      if (list.length > 0) out[k] = list;
+    }
+  }
+  return out;
 }
 
 function sanitizeBoolArrays(rec: Record<string, unknown>): Record<string, boolean[]> {
@@ -307,6 +344,35 @@ export function setErrorResolved(id: string, resolved: boolean): void {
 export function deleteError(id: string): void {
   update((p) => {
     p.errorLog = p.errorLog.filter((x) => x.id !== id);
+    return p;
+  });
+}
+
+/** ثبت پاسخ دانش‌آموز به یک سؤال اجباری برگه (فاز ۱۳ / واحد 13-4) */
+export function setStepAnswer(key: string, text: string): void {
+  update((p) => {
+    if (text.trim() === "") delete p.answers[key];
+    else p.answers[key] = text;
+    return p;
+  });
+}
+
+/** افزودن خروجی مکتوب به تاریخچهٔ استپ (فاز ۱۳ / واحد 13-5) */
+export function addWritten(stepId: string, text: string): void {
+  update((p) => {
+    const list = p.written[stepId] ?? [];
+    list.unshift({ text, at: new Date().toISOString() });
+    p.written[stepId] = list;
+    return p;
+  });
+}
+
+/** حذف یک خروجی مکتوب از تاریخچهٔ استپ (فاز ۱۳ / واحد 13-5) */
+export function deleteWritten(stepId: string, index: number): void {
+  update((p) => {
+    const list = p.written[stepId];
+    if (list && index >= 0 && index < list.length) list.splice(index, 1);
+    if (list && list.length === 0) delete p.written[stepId];
     return p;
   });
 }

@@ -10,6 +10,7 @@ import { Markdown } from "@/components/Markdown";
 import { TypeBadge } from "@/components/ui";
 import { StepTimer } from "@/components/StepTimer";
 import { StepActions } from "@/components/StepActions";
+import { StepQuestions } from "@/components/StepQuestions";
 
 export function generateStaticParams() {
   const out: Array<{ d: string; n: string }> = [];
@@ -59,6 +60,29 @@ function firstBookPage(pages: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
+/** ردیف‌های جدول «سؤال‌هایی که همین الان باید حل شود» + وجود بخش پاسخ تشریحی (فاز ۱۳ / واحد 13-4) */
+function extractMandatoryQuestions(src: string): { rows: string[][]; hasAnswers: boolean } {
+  const blocks = parseMarkdown(src);
+  const rows: string[][] = [];
+  let hasAnswers = false;
+  let inQuestions = false;
+  for (const b of blocks) {
+    if (b.kind === "heading" && b.level === 2) {
+      const t = b.inline.map((p) => p.text).join("");
+      inQuestions = t.includes("سؤال‌هایی که همین الان باید حل شود");
+      if (t.includes("پاسخ تشریحی سؤال‌های اجباری")) hasAnswers = true;
+      continue;
+    }
+    if (inQuestions && b.kind === "table") {
+      for (const r of b.rows) {
+        const cells = r.map((c) => c.map((p) => p.text).join("").trim());
+        if (cells.some((c) => c !== "")) rows.push(cells);
+      }
+    }
+  }
+  return { rows, hasAnswers };
+}
+
 export default async function StepPage({
   params,
 }: {
@@ -80,6 +104,7 @@ export default async function StepPage({
   }
   const blocks = parseMarkdown(src);
   const checklistItems = extractChecklistItems(src);
+  const { rows: questionRows, hasAnswers } = extractMandatoryQuestions(src);
 
   const siblings = getDay(day);
   const idx = siblings.findIndex((s) => s.n === num);
@@ -110,6 +135,10 @@ export default async function StepPage({
       <article className="ds-card">
         <Markdown blocks={blocks} />
       </article>
+
+      {questionRows.length > 0 && (
+        <StepQuestions stepId={row.id} rows={questionRows} hasAnswers={hasAnswers} />
+      )}
 
       <StepActions
         row={row}
