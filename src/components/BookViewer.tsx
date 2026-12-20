@@ -136,9 +136,10 @@ export function BookViewer({ bookId, bookName, bookCode }: Props) {
           </p>
           <ol style={{ margin: 0, paddingRight: 20, fontSize: 13.5, lineHeight: 2.1 }}>
             <li>
-              در سایت رسمی <a href="https://chap.sch.ir/" target="_blank" rel="noreferrer" className="ds-link">chap.sch.ir</a>
-              {" "}کد کتاب {toFa(bookCode)} را جستجو کن، صفحهٔ کتاب را باز کن و «فایل کامل کتاب» را دانلود کن.
-              (لینک دقیق هر کتاب به‌تدریج از منابع ثبت‌شدهٔ مخزن به کتابخانه اضافه می‌شود؛ حدس لینک ممنوع است.)
+              در <Link href="/book/" className="ds-link">کتابخانه</Link> روی «فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)» بزن و دانلود کن؛
+              {" "}اگر لینک باز نشد، در سایت رسمی <a href="https://chap.sch.ir/" target="_blank" rel="noreferrer" className="ds-link">chap.sch.ir</a>
+              {" "}کد کتاب {toFa(bookCode)} را جستجو کن و «فایل کامل کتاب» را دانلود کن.
+              (لینک‌ها از DOWNLOAD-LOG فاز ۱ با SHA256 ثبت شده‌اند و راستی‌آزمایی زندهٔ ۱۴۰۵/۰۹/۳۰ دارند؛ حدس لینک ممنوع است.)
             </li>
             <li>فایل دانلودشده را این‌جا وارد کن تا روی دستگاه خودت ذخیره شود و از این به بعد داخل اپ باز شود.</li>
           </ol>

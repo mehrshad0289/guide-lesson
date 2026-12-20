@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useProgress } from "@/lib/useProgress";
 import {
   completeStep,
@@ -12,6 +12,17 @@ import {
 } from "@/lib/progress";
 import { bookName, type StepRowData } from "@/lib/content";
 import { toFa } from "@/lib/fa";
+
+/** هفت علت رایج اشتباه — فصل ۲۶ مستر پرامپت (هماهنگ با ErrorLog و واحد 13-6) */
+const REASONS = [
+  "بلد نبودن مفهوم",
+  "فراموش کردن نکته",
+  "اشتباه محاسباتی",
+  "بی‌دقتی",
+  "اشتباه در خواندن صورت سؤال",
+  "کمبود زمان",
+  "اشتباه در روش حل",
+] as const;
 
 /**
  * StepActions — چک‌لیست زنده، «استپ انجام شد»، ثبت سریع غلط و نشان‌گذاری.
@@ -34,7 +45,21 @@ export function StepActions({
   const [errDesc, setErrDesc] = useState("");
   const [errFix, setErrFix] = useState("");
   const [errPages, setErrPages] = useState(row.pages);
+  const [errReason, setErrReason] = useState<string>(REASONS[0]);
   const [errSaved, setErrSaved] = useState(false);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+
+  // پیش‌پرکردن از فرم سؤال اجباری (واحد 13-6): رویداد gu:prefill-error
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const d = (e as CustomEvent<{ desc?: string }>).detail;
+      setShowErrorForm(true);
+      if (d?.desc) setErrDesc((cur) => (cur === "" ? d.desc! : `${d.desc!} ${cur}`));
+      setTimeout(() => cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    };
+    window.addEventListener("gu:prefill-error", onPrefill);
+    return () => window.removeEventListener("gu:prefill-error", onPrefill);
+  }, []);
 
   const allChecked = marks.length > 0 && marks.every(Boolean);
 
@@ -47,6 +72,7 @@ export function StepActions({
       desc: errDesc.trim(),
       fix: errFix.trim(),
       round2Note: "",
+      reason: errReason,
     });
     setErrDesc("");
     setErrFix("");
@@ -55,7 +81,7 @@ export function StepActions({
   };
 
   return (
-    <div className="ds-card">
+    <div className="ds-card" ref={cardRef}>
       <h2 style={{ fontSize: 16 }}>پایان استپ</h2>
 
       {/* چک‌لیست پنج‌بندی */}
@@ -122,6 +148,16 @@ export function StepActions({
               <label htmlFor="err-pages">صفحه‌ها</label>
               <input id="err-pages" value={errPages} onChange={(e) => setErrPages(e.target.value)} />
             </div>
+          </div>
+          <div className="ds-field">
+            <label htmlFor="err-reason">علت اشتباه (از هفت دستهٔ فصل ۲۶ انتخاب کن)</label>
+            <select id="err-reason" value={errReason} onChange={(e) => setErrReason(e.target.value)}>
+              {REASONS.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="ds-field">
             <label htmlFor="err-desc">غلط چه بود؟ (صریح و کوتاه)</label>

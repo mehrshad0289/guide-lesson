@@ -41,6 +41,13 @@ export function StepQuestions({ stepId, rows, hasAnswers }: Props) {
     setTimeout(() => setFlash((f) => (f === i ? null : f)), 2000);
   };
 
+  /** مسیر «بعد از اشتباه چه کنم» فصل ۲۶ — پرش به فرم دفتر غلط پایین همان برگه با پیش‌پرکردن (واحد 13-6) */
+  const reportMistake = (i: number) => {
+    const r = rows[i] ?? [];
+    const where = `سؤال اجباری ${toFa(i + 1)} — ${r[1] ?? ""}${r[2] ? ` (${r[2]})` : ""}: `;
+    window.dispatchEvent(new CustomEvent("gu:prefill-error", { detail: { desc: where } }));
+  };
+
   if (rows.length === 0) return null;
 
   return (
@@ -97,6 +104,9 @@ export function StepQuestions({ stepId, rows, hasAnswers }: Props) {
                     مقایسه با پاسخ تشریحی ↓
                   </button>
                 )}
+                <button type="button" className="ds-btn ds-btn--ghost" style={{ padding: "6px 14px", fontSize: 13 }} onClick={() => reportMistake(i)}>
+                  اشتباه بود → ثبت در دفتر غلط
+                </button>
                 {flash === i && (
                   <span className="ds-badge ds-badge--done">ذخیره شد — بعد از Refresh هم می‌ماند</span>
                 )}

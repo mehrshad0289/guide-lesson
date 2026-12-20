@@ -7,7 +7,24 @@ import { deleteLocalBook, getLocalBook, putLocalBook, type LocalBook } from "@/l
 import { toFa } from "@/lib/fa";
 import { Card } from "@/components/ui";
 
-/** صفحهٔ رسمی ثبت‌شدهٔ مخزن برای زمین‌شناسی — sources/VERIFIED-FACTS.md؛ برای بقیه حدس URL ممنوع است */
+/**
+ * لینک‌های فایل کامل کتاب — ثبت‌شده در sources/pdfs/DOWNLOAD-LOG.md فاز ۱ (با SHA256 فایل واقعی).
+ * همهٔ ۹ لینک در ۱۴۰۵/۰۹/۳۰ با HEAD زنده از محیط اجرا HTTP 200 گرفتند (واحد 13-6)؛ حدس URL نیستند.
+ * صفحات HTML کتاب‌ها از همان محیط پاسخ ندادند؛ فقط صفحهٔ ثبت‌شدهٔ VERIFIED-FACTS (زمین) می‌ماند.
+ */
+const VERIFIED_FILE_LINKS: Record<string, { url: string; label: string }> = {
+  "zist-3": { url: "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/712/C112216.pdf", label: "فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)" },
+  "riazi-3": { url: "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/712/C112211.pdf", label: "فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)" },
+  "fizik-3": { url: "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/712/C112244.pdf", label: "فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)" },
+  "shimi-3": { url: "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/712/C112210.pdf", label: "فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)" },
+  "farsi-3": { url: "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/710/C112201.pdf", label: "فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)" },
+  "arabi-3": { url: "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/712/C112206.pdf", label: "فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)" },
+  "english-3": { url: "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/710/C112230.pdf", label: "فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)" },
+  "din-3": { url: "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/694/C112204.pdf", label: "فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)" },
+  "zamin-shenasi": { url: "http://www.chap.sch.ir/sites/default/files/lbooks/1405-1406/41/C111237.pdf", label: "فایل کامل کتاب (لینک ثبت‌شدهٔ فاز ۱)" },
+};
+
+/** صفحهٔ رسمی ثبت‌شدهٔ مخزن برای زمین‌شناسی — sources/VERIFIED-FACTS.md؛ بقیهٔ صفحات HTML راستی‌آزمایی زندهٔ امروز ندارند */
 const VERIFIED_BOOK_PAGES: Record<string, { url: string; note: string }> = {
   "zamin-shenasi": {
     url: "https://www.chap.sch.ir/books/12967",
@@ -75,6 +92,7 @@ export function BookLibrary() {
       {BOOKS.map((b) => {
         const local = locals[b.id];
         const verified = VERIFIED_BOOK_PAGES[b.id];
+        const fileLink = VERIFIED_FILE_LINKS[b.id];
         return (
           <Card key={b.id} title={`${bookName(b.id)} — کد ${toFa(b.code)}`}>
             <p style={{ margin: "0 0 10px", fontSize: 13.5, lineHeight: 1.9 }}>
@@ -82,6 +100,14 @@ export function BookLibrary() {
               {" "}۱) از سایت رسمی <strong>chap.sch.ir</strong> با جستجوی کد {toFa(b.code)} صفحهٔ کتاب را باز کن و «فایل کامل کتاب» را دانلود کن؛
               {" "}۲) همان PDF را یک‌بار اینجا وارد کن تا روی دستگاه خودت ذخیره شود و از این به بعد داخل اپ و آفلاین باز شود.
             </p>
+            {fileLink && (
+              <p style={{ margin: "0 0 10px", fontSize: 13.5 }}>
+                <a href={fileLink.url} target="_blank" rel="noreferrer" className="ds-link">
+                  {fileLink.label}
+                </a>
+                <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}> — راستی‌آزمایی زندهٔ ۱۴۰۵/۰۹/۳۰: HTTP 200؛ اگر باز نشد با جستجوی کد در chap.sch.ir پیدا کن</span>
+              </p>
+            )}
             {verified && (
               <p style={{ margin: "0 0 10px", fontSize: 13.5 }}>
                 <a href={verified.url} target="_blank" rel="noreferrer" className="ds-link">
