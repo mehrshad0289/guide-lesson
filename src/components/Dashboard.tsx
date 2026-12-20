@@ -149,6 +149,14 @@ function QuickLinks({ openErrors }: { openErrors: number }) {
         </span>
         <span className="ds-steprow__arrow" aria-hidden="true">‹</span>
       </Link>
+      <Link href="/guide/" className="ds-steprow">
+        <span className="ds-steprow__num" aria-hidden="true">?</span>
+        <span className="ds-steprow__body">
+          <span className="ds-steprow__title">راهنمای استفاده و یادگیری</span>
+          <span className="ds-steprow__meta"><span>استپ، کتاب، سؤال، دفتر غلط — با نمونهٔ تکمیل‌شده</span></span>
+        </span>
+        <span className="ds-steprow__arrow" aria-hidden="true">‹</span>
+      </Link>
       <Link href="/book/" className="ds-steprow">
         <span className="ds-steprow__num" aria-hidden="true">▤</span>
         <span className="ds-steprow__body">

@@ -192,7 +192,7 @@ const DOC_SECTIONS = [
   {
     section: "handbook",
     title: "کتابچه",
-    files: ["handbook/00-how-to-use.md"],
+    files: ["handbook/00-how-to-use.md", "handbook/app-guide.md"],
   },
 ];
 

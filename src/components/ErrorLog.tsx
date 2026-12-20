@@ -10,6 +10,17 @@ import { Card, EmptyState } from "@/components/ui";
 
 type Filter = "open" | "resolved" | "all";
 
+/** هفت علت رایج اشتباه — فصل ۲۶ مستر پرامپت (واحد 13-2) */
+const REASONS = [
+  "بلد نبودن مفهوم",
+  "فراموش کردن نکته",
+  "اشتباه محاسباتی",
+  "بی‌دقتی",
+  "اشتباه در خواندن صورت سؤال",
+  "کمبود زمان",
+  "اشتباه در روش حل",
+] as const;
+
 /**
  * ErrorLogPage — دفتر غلط کامل (مطابق check/error-log-guide.md):
  * ثبت با سه ستون دور ۲، فهرست با فیلتر، تیک حل‌شده، حذف.
@@ -25,6 +36,7 @@ export function ErrorLog() {
   const [desc, setDesc] = useState("");
   const [fix, setFix] = useState("");
   const [round2Note, setRound2Note] = useState("");
+  const [reason, setReason] = useState<string>(REASONS[0]);
 
   const canSave = desc.trim() !== "";
 
@@ -36,6 +48,7 @@ export function ErrorLog() {
       desc: desc.trim(),
       fix: fix.trim(),
       round2Note: round2Note.trim(),
+      reason,
     });
     setDesc("");
     setFix("");
@@ -54,6 +67,19 @@ export function ErrorLog() {
 
   return (
     <>
+      <Card title="دفتر اشتباهات چیست و چطور کار می‌کند؟">
+        <div style={{ fontSize: 13.5, lineHeight: 2 }}>
+          <p style={{ margin: "0 0 8px" }}>
+            دفتر غلط جایی است که هر اشتباهت را با پاسخ خودت، پاسخ درست، <strong>علت</strong> و درس‌گرفتنت ثبت می‌کنی؛
+            دور ۲ مرور فاصله‌دار از همین ردیف‌ها تغذیه می‌شود. توضیح کامل در <Link href="/guide/">راهنمای استفاده و یادگیری</Link>.
+          </p>
+          <p style={{ margin: "0 0 8px" }}>
+            <strong>نمونهٔ تکمیل‌شده:</strong> درس شیمی ۳ · فصل ۳ · ص ۸۰–۸۱ — «در س ۸ ب نوشتم K+O2− دمای ذوب بالاتری دارد» —
+            راه درست: پایین‌تر، چون بار کمتر جاذبهٔ کمتر — علت: بلد نبودن مفهوم چگالی بار — درس: «قبل از مقایسهٔ دمای ذوب، بار و شعاع را بنویس».
+          </p>
+        </div>
+      </Card>
+
       <Card title="ثبت غلط جدید">
         <div className="ds-row-2">
           <div className="ds-field">
@@ -76,6 +102,14 @@ export function ErrorLog() {
         <div className="ds-field">
           <label htmlFor="el-desc">غلط چه بود؟ (صریح و کوتاه)</label>
           <textarea id="el-desc" value={desc} onChange={(e) => setDesc(e.target.value)} />
+        </div>
+        <div className="ds-field">
+          <label htmlFor="el-reason">علت اشتباه (از هفت دسته انتخاب کن)</label>
+          <select id="el-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
+            {REASONS.map((r) => (
+              <option key={r} value={r}>{r}</option>
+            ))}
+          </select>
         </div>
         <div className="ds-field">
           <label htmlFor="el-fix">راه درست / ترمیم</label>
@@ -141,6 +175,7 @@ export function ErrorLog() {
                   {e.resolved && <span className="ds-badge ds-badge--done">حل شد</span>}
                 </div>
                 <div style={{ fontSize: 14.5, fontWeight: 700 }}>{e.desc}</div>
+                {e.reason && <div style={{ fontSize: 13.5, color: "var(--ink-2)" }}>علت: {e.reason}</div>}
                 {e.fix && <div style={{ fontSize: 13.5, color: "var(--ink-2)" }}>راه درست: {e.fix}</div>}
                 {e.round2Note && <div style={{ fontSize: 12.5, color: "var(--ink-3)" }}>دور ۲: {e.round2Note}</div>}
                 <div style={{ display: "flex", gap: 8, marginTop: "var(--space-3)" }}>

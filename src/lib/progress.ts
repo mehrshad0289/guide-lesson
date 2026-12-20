@@ -17,6 +17,8 @@ export type ErrorEntry = {
   fix: string;
   /** یادداشت دور ۲ طبق check/error-log-guide.md — سه ستون مکمل */
   round2Note: string;
+  /** علت اشتباه با هفت دستهٔ فصل ۲۶ — اختیاری برای سازگاری با دادهٔ قدیمی (فاز ۱۳) */
+  reason?: string;
   resolved: boolean;
   at: string; // ISO
 };
