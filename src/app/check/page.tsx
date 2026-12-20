@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { STEPS } from "@/lib/content";
 import { Card } from "@/components/ui";
 import { DocIndex } from "@/components/DocIndex";
@@ -14,6 +15,13 @@ export default function CheckPage() {
           سه ستون چک‌باکس: دور ۱ (یادگیری و مرورهای داخل دوره)، دور ۲/۳ (مرور
           فاصله‌دار و دفتر غلط)، و شبیه‌ساز/نهایی. تیک‌ها روی دستگاه تو ذخیره
           می‌شوند؛ نسخهٔ چاپی همان جدول در سند `master-index-400` است.
+        </p>
+      </Card>
+
+      <Card title="بانک شکل‌های متصل به کتاب" headExtra={<Link href="/check/figures/" className="ds-btn ds-btn--primary" style={{ padding: "6px 14px", fontSize: 13 }}>باز کردن بانک شکل‌ها</Link>}>
+        <p style={{ margin: "0 0 var(--space-3)", fontSize: 13.5, color: "var(--ink-2)" }}>
+          فهرست همهٔ شکل‌ها و جدول‌های ۹ کتاب با شمارهٔ صفحهٔ صریح؛ دکمهٔ «دیدن در کتاب» همان صفحهٔ
+          واقعی کتاب را در نمایشگر باز می‌کند — حتی آفلاین. بازکشی از حفظ، بعد چک با شکل اصلی.
         </p>
       </Card>
 

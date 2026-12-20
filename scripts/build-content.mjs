@@ -260,6 +260,18 @@ function buildSearchIndex() {
     const text = readRepo(d.path) ?? "";
     entries.push({ id: `${d.section}/${d.id}`, href: `/docs/${d.section}/${d.id}/`, title: d.title, section: d.section, text: faNorm(text) });
   }
+  // بانک شکل‌های متصل به کتاب (فاز ۱۳ / واحد 13-3) — صفحهٔ مستقل در اپ
+  const figureText = readRepo("books/zist-3/chapters/ch-01-structure.md") ?? "";
+  entries.push({
+    id: "check/figures",
+    href: "/check/figures/",
+    title: "بانک شکل‌های متصل به کتاب",
+    section: "check",
+    text: faNorm(
+      "بانک شکل و جدول ۹ کتاب با شمارهٔ صفحهٔ صریح و دکمهٔ دیدن در کتاب؛ بازکشی شکل از حفظ و چک با صفحهٔ واقعی کتاب در نمایشگر. " +
+        figureText.slice(0, 4000),
+    ),
+  });
   writeFileSync(join(OUT_PUBLIC, "search-index.json"), JSON.stringify(entries), "utf8");
   return entries.length;
 }
