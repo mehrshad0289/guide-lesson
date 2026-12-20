@@ -11,7 +11,15 @@ import {
   toggleBookmark,
 } from "@/lib/progress";
 import { bookName, type StepRowData } from "@/lib/content";
-import { toFa } from "@/lib/fa";
+import { toFa, pad2 } from "@/lib/fa";
+import { AfterMistakePath } from "@/components/AfterMistakePath";
+
+/** تبدیل رشتهٔ صفحات فارسی به صفحهٔ اول عددی (همان منطق صفحهٔ استپ) */
+function firstBookPage(pages: string): number | null {
+  const en = pages.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+  const m = en.match(/\d+/);
+  return m ? Number(m[0]) : null;
+}
 
 /** هفت علت رایج اشتباه — فصل ۲۶ مستر پرامپت (هماهنگ با ErrorLog و واحد 13-6) */
 const REASONS = [
@@ -47,6 +55,7 @@ export function StepActions({
   const [errPages, setErrPages] = useState(row.pages);
   const [errReason, setErrReason] = useState<string>(REASONS[0]);
   const [errSaved, setErrSaved] = useState(false);
+  const [showPath, setShowPath] = useState(false);
   const cardRef = useRef<HTMLDivElement | null>(null);
 
   // پیش‌پرکردن از فرم سؤال اجباری (واحد 13-6): رویداد gu:prefill-error
@@ -77,6 +86,7 @@ export function StepActions({
     setErrDesc("");
     setErrFix("");
     setErrSaved(true);
+    setShowPath(true); // مسیر بعد از اشتباه (واحد 13-7): همین‌جا چهار گام بعدی را نشان بده
     setTimeout(() => setErrSaved(false), 2500);
   };
 
@@ -177,6 +187,15 @@ export function StepActions({
               </span>
             )}
           </div>
+          {showPath && (
+            <AfterMistakePath
+              stepId={row.id}
+              hasAnswers
+              compact
+              bookHref={`/book/${row.book}/?p=${toFa(firstBookPage(row.pages) ?? 1)}&back=/step/${pad2(row.day)}/${pad2(row.n)}/&title=${encodeURIComponent(`استپ ${toFa(pad2(row.day))}–${toFa(pad2(row.n))}`)}`}
+              bookLabel={`ص ${row.pages}`}
+            />
+          )}
         </div>
       )}
     </div>

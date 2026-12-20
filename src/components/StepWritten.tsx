@@ -37,6 +37,12 @@ export function StepWritten({ stepId, promptLines }: Props) {
 
   const list = p.written[stepId] ?? [];
 
+  /** اتصال دوبطرفهٔ خروجی مکتوب↔دفتر غلط (واحد 13-7): پیش‌پرکردن فرم سریع پایین همین برگه */
+  const reportGap = (text: string) => {
+    const short = text.trim().replace(/\s+/g, " ").slice(0, 90);
+    window.dispatchEvent(new CustomEvent("gu:prefill-error", { detail: { desc: `خروجی مکتوب استپ ${stepId} ناقص بود: «${short}»` } }));
+  };
+
   const save = () => {
     const text = draft.trim();
     if (text === "") return;
@@ -96,6 +102,9 @@ export function StepWritten({ stepId, promptLines }: Props) {
         </Link>
         {flash && <span className="ds-badge ds-badge--done">ذخیره شد — در تاریخچهٔ زیر می‌ماند</span>}
       </div>
+      <p style={{ fontSize: 12.5, lineHeight: 1.9, color: "var(--ink-3)", margin: "var(--space-3) 0 0" }}>
+        بعد از چک کردن نوشته‌ات با برگه: اگر نقص یا خطا دیدی، همان ردیف را از تاریخچهٔ زیر با دکمهٔ «ثبت در دفتر غلط» به دفتر اشتباهات منتقل کن — خروجی مکتوب و دفتر غلط دو سرِ یک مسیر یادگیری‌اند (مسیر کامل بعد از اشتباه پایین همین برگه).
+      </p>
 
       {list.length > 0 && (
         <div style={{ marginTop: "var(--space-4)", borderTop: "1px solid var(--border)", paddingTop: "var(--space-3)" }}>
@@ -107,9 +116,20 @@ export function StepWritten({ stepId, promptLines }: Props) {
               <div key={e.at + i} style={{ border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", padding: "10px 12px", background: "var(--surface-2)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                   <span style={{ fontSize: 12, color: "var(--ink-3)" }}>{faDate(e.at)}</span>
-                  <button type="button" className="ds-btn ds-btn--ghost" style={{ padding: "3px 10px", fontSize: 12 }} onClick={() => deleteWritten(stepId, i)}>
-                    حذف
-                  </button>
+                  <div style={{ display: "flex", gap: 6 }}>
+                    <button
+                      type="button"
+                      className="ds-btn ds-btn--ghost"
+                      style={{ padding: "3px 10px", fontSize: 12 }}
+                      onClick={() => reportGap(e.text)}
+                      aria-label="ثبت نقص این خروجی در دفتر غلط"
+                    >
+                      نقص داشت → ثبت در دفتر غلط
+                    </button>
+                    <button type="button" className="ds-btn ds-btn--ghost" style={{ padding: "3px 10px", fontSize: 12 }} onClick={() => deleteWritten(stepId, i)}>
+                      حذف
+                    </button>
+                  </div>
                 </div>
                 <p style={{ fontSize: 13.5, lineHeight: 1.9, margin: "6px 0 0", whiteSpace: "pre-wrap" }}>{e.text}</p>
               </div>

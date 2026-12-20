@@ -7,6 +7,7 @@ import { addError, setErrorResolved, deleteError } from "@/lib/progress";
 import { BOOKS, bookName } from "@/lib/content";
 import { toFa } from "@/lib/fa";
 import { Card, EmptyState } from "@/components/ui";
+import { AfterMistakePath } from "@/components/AfterMistakePath";
 
 type Filter = "open" | "resolved" | "all";
 
@@ -78,6 +79,11 @@ export function ErrorLog() {
             راه درست: پایین‌تر، چون بار کمتر جاذبهٔ کمتر — علت: بلد نبودن مفهوم چگالی بار — درس: «قبل از مقایسهٔ دمای ذوب، بار و شعاع را بنویس».
           </p>
         </div>
+      </Card>
+
+      {/* مسیر بعد از اشتباه — فصل ۲۶ (واحد 13-7): چهار گام + پنج عنصر، بدون تغییر کارت‌های موجود */}
+      <Card title="بعد از ثبت غلط، چه کنم؟ — مسیر چهارگامی">
+        <AfterMistakePath />
       </Card>
 
       <Card title="ثبت غلط جدید">
